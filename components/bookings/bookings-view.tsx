@@ -130,6 +130,20 @@ export function BookingsView({ locale }: BookingsViewProps) {
         </div>
       </section>
 
+      {/* Cancellation policy */}
+      <section aria-labelledby="bookings-policy-title">
+        <div className="mx-auto flex max-w-3xl flex-col items-center gap-3 px-6 py-10 text-center sm:py-12">
+          <FadeIn direction="up">
+            <SectionEyebrow>{t("policyTitle")}</SectionEyebrow>
+          </FadeIn>
+          <FadeIn direction="up" delay={0.05}>
+            <p className="max-w-xl text-sm leading-7 text-muted-foreground sm:text-base">
+              {t("policyBody")}
+            </p>
+          </FadeIn>
+        </div>
+      </section>
+
       {/* After you book — a small sign-off */}
       <section aria-labelledby="bookings-after-title">
         <div className="mx-auto flex max-w-3xl flex-col items-center gap-5 px-6 py-14 text-center sm:py-20">

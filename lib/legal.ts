@@ -85,7 +85,7 @@ const termsEn: LegalDocument = {
     },
     {
       heading: "3. Cancellations and refunds",
-      body: `Cancellation and refund policies are communicated at the time of booking. If you need to reschedule or cancel, please contact us as soon as possible.`,
+      body: `Please cancel or reschedule at least 24 hours before your appointment. Cancellations made within 24 hours of the appointment, or no-shows, are charged in full. If you need to reschedule or cancel, please contact us as soon as possible.`,
     },
     {
       heading: "4. Eligibility",
@@ -187,7 +187,7 @@ const termsZh: LegalDocument = {
     },
     {
       heading: "3. 取消與退款",
-      body: `取消及退款政策會在預約時說明。如需改期或取消，請盡快與我們聯絡。`,
+      body: `如需取消或改期，請於療程前至少24小時通知我們。於療程前24小時內取消或未有出席，將收取全額費用。如需改期或取消，請盡快與我們聯絡。`,
     },
     {
       heading: "4. 使用資格",
