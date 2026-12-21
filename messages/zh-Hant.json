@@ -327,7 +327,7 @@
     "ctaFineprint": "兩分鐘內即可完成預約。於結帳時支付訂金即可保留席次。",
     "bookCta": "預約療程",
     "noUpcomingSessions": "此課程目前尚未公布近期梯次，請稍後再回來查看。",
-    "syllabusTitle": "課程內容",
+    "syllabusTitle": "您將學習的內容",
     "syllabusIntro": "由淺入深、循序漸進的實作課程,讓您結業時具備一套清晰、可重複執行的方法。",
     "syllabusDefault": [
       "目標組織的解剖學與觸診基礎",
@@ -604,6 +604,8 @@
     "afterTitle": "預約完成後",
     "afterBody": "Stephen 將透過電子郵件確認您的療程。如有任何疑問，歡迎透過聯絡頁面與我們聯絡。",
     "afterCta": "聯絡我們",
+    "policyTitle": "取消政策",
+    "policyBody": "如需取消或改期，請於療程前至少24小時通知我們。於療程前24小時內取消或未有出席，將收取全額費用。",
     "massageOptions": {
       "eyebrow": "身體工作療程",
       "title": "治療性身體護理療程",
