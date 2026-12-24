@@ -59,6 +59,24 @@ test.describe("Mobile layout", () => {
     expect(overflow).toBeLessThanOrEqual(10);
   });
 
+  test("sticky booking action targets the scheduler and steps aside there", async ({
+    page,
+  }) => {
+    await page.goto("/en");
+
+    const bookingCta = page.getByTestId("mobile-booking-cta");
+    await expect(bookingCta).toBeVisible();
+    await expect(bookingCta).toHaveAttribute(
+      "href",
+      "/en/bookings#booking-scheduler",
+    );
+
+    await bookingCta.click();
+    await page.waitForURL(/\/en\/bookings#booking-scheduler$/);
+    await expect(page.getByTestId("bookings-cliniko-iframe")).toBeVisible();
+    await expect(page.getByTestId("mobile-booking-cta")).toHaveCount(0);
+  });
+
   test("language switcher in drawer swaps locales", async ({ page }) => {
     await page.goto("/en");
     await page.getByTestId("mobile-menu-toggle").click();

@@ -29,8 +29,36 @@ test.describe("Booking flow", () => {
       /stephen-kirwin-bodywork-therapies-ltd\.au5\.cliniko\.com\/bookings/,
     );
 
+    // Pricing and the primary action precede the scheduler.
+    await expect(page.getByTestId("bookings-quick-prices")).toContainText(
+      "HK$1,400",
+    );
+    await expect(page.getByTestId("bookings-quick-prices")).toContainText(
+      "HK$1,690",
+    );
+    await expect(page.getByTestId("bookings-hero-cta")).toHaveAttribute(
+      "href",
+      "#booking-scheduler",
+    );
+
     // The page is session-focused in the en catalogue.
     await expect(page.locator("body")).toContainText("Book a session");
+  });
+
+  test("hero action and price options target the embedded scheduler", async ({
+    page,
+  }) => {
+    await page.goto("/en/bookings");
+
+    await page.getByTestId("bookings-hero-cta").click();
+    await expect(page).toHaveURL(/\/en\/bookings#booking-scheduler$/);
+    await expect(page.locator("#booking-scheduler")).toBeVisible();
+
+    for (const duration of ["60", "90"]) {
+      await expect(
+        page.getByTestId(`bookings-quick-prices-${duration}`),
+      ).toHaveAttribute("href", "#booking-scheduler");
+    }
   });
 
   test("renders the zh-Hant bookings page with the embedded scheduler", async ({

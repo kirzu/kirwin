@@ -155,16 +155,13 @@ describe("HomeView", () => {
     );
 
     // First training item should be present.
-    expect(screen.getByText("Assessment & palpation")).toBeInTheDocument();
-
-    // All four training items should render.
     for (const item of trainingItems) {
       expect(screen.getByText(item.title)).toBeInTheDocument();
       expect(screen.getByText(item.body)).toBeInTheDocument();
     }
   });
 
-  it("renders a single prominent booking card with a bookings CTA", () => {
+  it("puts the booking action and single-session prices in the hero", () => {
     render(
       <HomeView
         locale="en"
@@ -173,18 +170,25 @@ describe("HomeView", () => {
       />,
     );
 
-    expect(screen.getByText("booking.title")).toBeInTheDocument();
+    expect(screen.getByText("priceTitle")).toBeInTheDocument();
 
-    const bookingCta = screen.getByTestId("home-choice-massage-cta");
-    expect(bookingCta.getAttribute("href")).toBe("/en/bookings");
+    const bookingCta = screen.getByTestId("home-hero-booking-cta");
+    expect(bookingCta.getAttribute("href")).toBe(
+      "/en/bookings#booking-scheduler",
+    );
 
-    // The courses choice card is gone — no courses CTA remains.
-    expect(
-      screen.queryByTestId("home-choice-courses-cta"),
-    ).not.toBeInTheDocument();
+    const prices = screen.getByTestId("home-quick-prices");
+    expect(within(prices).getByText("priceSingle60")).toBeInTheDocument();
+    expect(within(prices).getByText("priceSingle90")).toBeInTheDocument();
+    expect(screen.getByTestId("home-quick-prices-60").getAttribute("href")).toBe(
+      "/en/bookings#booking-scheduler",
+    );
+    expect(screen.getByTestId("home-quick-prices-90").getAttribute("href")).toBe(
+      "/en/bookings#booking-scheduler",
+    );
   });
 
-  it("renders a quiet courses companion card linking to contact", () => {
+  it("does not repeat the old booking and course cards below the hero", () => {
     render(
       <HomeView
         locale="en"
@@ -193,15 +197,8 @@ describe("HomeView", () => {
       />,
     );
 
-    expect(screen.getByText("coursesNext.eyebrow")).toBeInTheDocument();
-    expect(screen.getByText("coursesNext.heading")).toBeInTheDocument();
-    expect(screen.getByText("coursesNext.body")).toBeInTheDocument();
-
-    const coursesCard = screen.getByTestId("home-courses-card");
-    expect(coursesCard).toBeInTheDocument();
-
-    const coursesCta = screen.getByTestId("home-courses-card-cta");
-    expect(coursesCta.getAttribute("href")).toBe("/en/contact");
+    expect(screen.queryByTestId("home-choice-massage")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("home-courses-card")).not.toBeInTheDocument();
   });
 
   it("renders the course-interest small print with a contact link", () => {
@@ -258,7 +255,10 @@ describe("HomeView", () => {
     expect(screen.getByText("cta.title")).toBeInTheDocument();
     const bookingsLinks = screen
       .getAllByRole("link")
-      .filter((link) => link.getAttribute("href") === "/en/bookings");
+      .filter(
+        (link) =>
+          link.getAttribute("href") === "/en/bookings#booking-scheduler",
+      );
     expect(bookingsLinks.length).toBeGreaterThan(0);
 
     // Courses are demoted: no prominent courses link remains in the view;
