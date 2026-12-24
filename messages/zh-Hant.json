@@ -138,9 +138,9 @@
     "title": "二十九年的實務經驗,濃縮於每一堂課。",
     "intro": "Stephen Kirwin 是一位神經肌肉治療師與身體工作教育者,擁有二十九年臨床實務經驗,以及包括頂尖運動員、表演工作者與知名養生品牌在內的合作名單。讓我們認識這位課程背後的實務工作者。",
     "bio": [
-      "Stephen Kirwin 是一位神經肌肉治療師與身體工作教育者,擁有超過二十九年的臨床實務經驗。他曾於美國科羅拉多大學波德分校與波德按摩治療學院就讀,並在治療室中持續精進其手法工作長達數十年。",
-      "1995 至 1998 年,他在美國科羅拉多大學物理治療中心 (CU Physical Therapy Center) 服務,接著於 1998 至 2005 年在波德執業七年,創立自己的私人事業身體工作診所。這段歷程孕育出以評估為本、重視成效的風格,至今仍是他每堂課程的核心理念。",
-      "Stephen 曾與十二次鐵人三項選手以及 Scott Tinley 與 Dave Scott 等頂尖運動員合作,並獲選為 Lance Armstrong 環法自由車隊的隨隊治療師。他的客戶名單亦曾包括演員 Kevin Spacey 與 Oliver Stone,足見其工作所需的精準與專業。",
+      "Stephen Kirwin 是神經肌肉治療師與身體工作教育者,擁有超過二十九年的臨床實務經驗。他曾於美國科羅拉多大學波德分校與波德按摩治療學院就讀,並在治療室中持續精進其手法工作長達數十年。",
+      "1995 至 1998 年,他在科羅拉多大學物理治療中心 (CU Physical Therapy Center) 服務,接著於 1998 至 2005 年在波德執業七年,創立自己的私人身體工作診所。這段歷程孕育出以評估為本、重視成效的風格,至今仍是他每堂課程的核心理念。",
+      "Stephen 曾與十二次鐵人三項選手以及 Scott Tinley、Dave Scott 等頂尖運動員合作,並獲選為 Lance Armstrong 環法自由車隊的隨隊治療師。他的客戶名單亦曾包括演員 Kevin Spacey 與 Oliver Stone,足見其工作所需的精準與專業。",
       "如今他立足香港授課,於亞洲各地培訓實務工作者,傳遞沉穩、有條理的方法,既重視治療室的成效,也兼顧施術者長期的身心永續。"
     ],
     "credentialsTitle": "重點資歷",
@@ -154,7 +154,7 @@
       "現居香港"
     ],
     "approachTitle": "手法取向",
-    "approachBody": "Stephen 融合多種療癒手法,以讀懂身體、釋放緊繃模式,並擬定明確的改善計畫。",
+    "approachBody": "Stephen 融合多種療癒手法,以讀懂身體、釋放長期緊繃模式,並擬定明確的改善計畫。",
     "modalities": [
       "結構整合 (Structural Integration)",
       "肌筋膜放鬆 (Myofascial Release)",
@@ -180,7 +180,7 @@
     "heroContactCta": "聯絡我們",
     "bioCaption": "Stephen Kirwin",
     "milestonesTitle": "二十九年淬鍊,濃縮為四個原則。",
-    "milestonesIntro": "每一個里程碑都形塑了 Stephen 今日的教學方法——從訓練、實務到教學方法的持續精煉。",
+    "milestonesIntro": "每一個里程碑都形塑了 Stephen 今日所傳授的課程——從訓練、實務到教學方法的持續精煉。",
     "milestones": [
       {
         "year": "基礎",
@@ -212,7 +212,7 @@
       },
       {
         "question": "Stephen Kirwin 是誰?",
-        "answer": "Stephen Kirwin 是一位神經肌肉治療師與身體工作教育者,擁有超過二十九年的臨床實務經驗。他曾於美國科羅拉多大學波德分校與波德按摩治療學院就讀,並與頂尖運動員、表演工作者及指標性養生品牌合作。"
+        "answer": "Stephen 是神經肌肉治療師與身體工作教育者,擁有超過二十九年的臨床實務經驗。他曾於美國科羅拉多大學波德分校與波德按摩治療學院就讀,並與頂尖運動員、表演工作者及指標性養生品牌合作。"
       },
       {
         "question": "學校正址在哪裡?",
@@ -253,13 +253,13 @@
     "ctaSecondary": "閱讀 Stephen 的完整故事",
     "bioEyebrow": "重點資歷",
     "approachEyebrow": "多層次手法",
-    "partnersEyebrow": "信賴合作夥伴",
+    "partnersEyebrow": "合作夥伴",
     "milestonesEyebrow": "二十九年的歷程",
     "faqEyebrow": "常見問題"
   },
   "courses": {
     "title": "即將舉行的研討會",
-    "subtitle": "神經肌肉療法與修復性身體工作的密集訓練。",
+    "subtitle": "神經肌肉療法與修復性身體工作的密集訓練課程。",
     "overviewTitle": "為期四天的密集訓練。",
     "overviewBody": "歡迎參加為期四天的密集課程,本課程專為有志投入身體工作的學員設計,涵蓋一般身體工作與專業神經肌肉療法的核心技巧。透過理論與實作並重的安排,協助您提升專業能力與實務信心。",
     "highlightsTitle": "每日學習內容。",
@@ -292,10 +292,10 @@
     "priceLabel": "費用",
     "viewDetails": "查看課程內容",
     "bookCta": "預約療程",
-    "searchLabel": "搜尋研討會",
+    "searchLabel": "搜尋課程",
     "searchPlaceholder": "輸入關鍵字搜尋…",
     "filters": {
-      "all": "所有研討會",
+      "all": "所有課程",
       "halfDay": "半日",
       "fullDay": "全日",
       "multiDay": "多日"
@@ -313,8 +313,8 @@
   },
   "courseDetail": {
     "back": "返回所有研討會",
-    "overviewTitle": "關於本研討會",
-    "overviewEmpty": "詳細課程介紹將於近期發佈。如欲提前了解,請與我們聯絡。",
+    "overviewTitle": "關於本課程",
+    "overviewEmpty": "課程詳細介紹將於近期公佈。如欲提前了解內容,歡迎與我們聯絡。",
     "atAGlanceTitle": "課程重點",
     "durationLabel": "課程時長",
     "durationValue": "{duration}",
@@ -330,7 +330,7 @@
     "syllabusTitle": "課程內容",
     "syllabusIntro": "由淺入深、循序漸進的實作課程,讓您結業時具備一套清晰、可重複執行的方法。",
     "syllabusDefault": [
-      "目標組織的解剖與觸診基礎",
+      "目標組織的解剖學與觸診基礎",
       "判讀緊繃模式的評估技巧",
       "神經肌肉與深層組織的實作手法",
       "療程規劃與進度追蹤",
@@ -398,7 +398,7 @@
       "required": "此欄位為必填。",
       "email": "請輸入有效的電子郵件地址。",
       "messageTooShort": "請輸入至少 10 個字元。",
-      "rateLimit": "您最近已傳送過訊息，請稍候一小時再試。"
+      "rateLimit": "您最近已傳送過訊息，請稍後一小時再試。"
     },
     "detailsEyebrow": "聯絡方式",
     "whatsappLabel": "WhatsApp",
@@ -432,8 +432,8 @@
     "instructorImageAlt": "Stephen Kirwin 的肖像,神經肌肉治療師與身體工作坊講師。",
     "newsletterEyebrow": "隨時掌握新知",
     "newsletterTitle": "更多來自課堂的最新筆記。",
-    "newsletterBody": "歡迎與我們聯絡,當 Stephen 發佈有關手法、評估與建立永續實務的最新文章時,您將第一時間收到通知。",
-    "newsletterCta": "取得聯絡"
+    "newsletterBody": "歡迎與我們聯絡,當 Stephen 發佈有關手法、評估與建立以客戶為本、永續實務的最新文章時,您將第一時間收到通知。",
+    "newsletterCta": "聯絡我們"
   },
   "testimonials": {
     "title": "客戶怎麼說",
@@ -473,7 +473,7 @@
     },
     "nav": {
       "dashboard": "儀表板",
-      "courses": "研討會",
+      "courses": "課程",
       "testimonials": "客戶評價",
       "bookings": "預約",
       "availability": "可預約時段",
@@ -490,10 +490,10 @@
     "dashboard": {
       "title": "儀表板",
       "welcome": "歡迎回來,{name}。",
-      "eyebrow": "管理員",
+      "eyebrow": "管理後台",
       "intro": "在一處管理課程、客戶評價、網站內容、預約與可預約時段。下方色塊標示各區塊負責的工作。",
       "sectionHeading": "前往任一區塊",
-      "openCta": "前往{section}"
+      "openCta": "開啟 {section}"
     }
   },
   "booking": {
@@ -551,24 +551,24 @@
       "paymentTitle": "完成付款",
       "paymentDescription": "支付訂金即可保留您的席次,系統將導向 Stripe 安全付款頁。",
       "cta": "支付訂金",
-      "processing": "導向中…",
+      "processing": "正在導向…",
       "error": "無法啟動付款流程,請稍後再試。",
       "errorCodes": {
         "invalidLocale": "無法識別您的語言,請重新整理後再試一次。",
         "missingFields": "缺少部分必要資料,請重新整理後再試一次。",
-        "bookingNotFound": "找不到此預約。請重新整理後再試一次。",
-        "invalidPaymentStatus": "此預約目前已不需付款。",
-        "invalidPrice": "研討會價格尚未設定,請聯絡我們以完成付款。"
+        "bookingNotFound": "查無此筆預約,請重新整理後再試一次。",
+        "invalidPaymentStatus": "此筆預約已不需付款。",
+        "invalidPrice": "研討會價格尚未設定,請聯絡我們以完成預約。"
       },
       "success": {
         "eyebrow": "付款成功",
         "title": "感謝您的付款!",
         "headline": "款項已收到,課堂上見。",
         "genericTitle": "付款完成。",
-        "intro": "您的款項已收到,席次已為您確認。收據將寄送至您的電子郵件信箱。",
-        "genericIntro": "您的款項已收到。可隨時瀏覽近期研討會或查看您的預約明細。",
+        "intro": "我們已收到您的款項,席次已為您確認。收據將寄送至您的電子郵件信箱。",
+        "genericIntro": "我們已收到您的款項,可隨時瀏覽近期研討會或查看您的預約明細。",
         "referenceHeading": "您的預約",
-        "referenceDescription": "如需就預約聯絡我們,請保留此參考資料。",
+        "referenceDescription": "請保留此編號以備查詢之用。",
         "reference": "預約編號",
         "sessionId": "Stripe 交易編號",
         "viewBooking": "查看預約明細",
@@ -581,7 +581,7 @@
         "headline": "本次未收取任何費用。",
         "genericTitle": "付款已取消。",
         "intro": "目前並未收取任何費用,您的席次仍為保留狀態,可隨時回來完成付款。",
-        "genericIntro": "本次並未收取任何費用。您的席次仍為保留狀態。可瀏覽近期研討會,或隨時回來完成付款。",
+        "genericIntro": "本次並未收取任何費用,您的席次仍為保留狀態。可瀏覽近期研討會,或隨時回來完成付款。",
         "referenceHeading": "您的預約",
         "referenceDescription": "我們仍為您保留席次。",
         "reference": "預約編號",
