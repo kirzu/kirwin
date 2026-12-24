@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowRight, CalendarCheck } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { locales, type Locale } from "@/i18n.config";
@@ -18,18 +19,36 @@ export function MobileBookingCta() {
   const t = useTranslations("mobileBookingCta");
   const pathname = usePathname() ?? "";
 
-  const locale = locales.find((l) => pathname.startsWith(`/${l}/`));
+  const locale = locales.find(
+    (l) => pathname === `/${l}` || pathname.startsWith(`/${l}/`),
+  );
   if (locale && isAdminPath(pathname, locale)) return null;
 
-  const href = locale ? `/${locale}/bookings` : "/bookings";
+  const onBookingsPage =
+    pathname === "/bookings" ||
+    (locale ? pathname === `/${locale}/bookings` : false);
+  if (onBookingsPage) return null;
+
+  const href = locale
+    ? `/${locale}/bookings#booking-scheduler`
+    : "/bookings#booking-scheduler";
 
   return (
-    <div className="md:hidden fixed inset-x-0 bottom-0 z-40 border-t border-zinc-200 bg-background/95 px-4 py-3 shadow-[0_-4px_12px_rgba(0,0,0,0.06)] backdrop-blur supports-[backdrop-filter]:bg-background/80 dark:border-zinc-800">
+    <div
+      className="md:hidden fixed inset-x-0 bottom-0 z-40 border-t border-zinc-200 bg-background/95 px-4 pt-3 shadow-[0_-4px_12px_rgba(0,0,0,0.06)] backdrop-blur supports-[backdrop-filter]:bg-background/80 dark:border-zinc-800"
+      style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}
+    >
       <a
         href={href}
-        className="flex h-12 w-full items-center justify-center rounded-sm bg-primary px-6 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+        data-testid="mobile-booking-cta"
+        className="group flex min-h-12 w-full items-center justify-center rounded-full bg-primary px-6 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
       >
+        <CalendarCheck aria-hidden className="mr-2 h-4 w-4" />
         {t("label")}
+        <ArrowRight
+          aria-hidden
+          className="ml-2 h-4 w-4 transition-transform duration-200 ease-luxury motion-safe:group-hover:translate-x-1 motion-safe:group-focus-visible:translate-x-1"
+        />
       </a>
     </div>
   );

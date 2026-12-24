@@ -47,10 +47,17 @@ export function FloatingBookNow() {
   const t = useTranslations("floatingActions");
   const tCommon = useTranslations("common");
 
-  const locale = locales.find((l) => pathname.startsWith(`/${l}/`));
+  const locale = locales.find(
+    (l) => pathname === `/${l}` || pathname.startsWith(`/${l}/`),
+  );
   if (locale && isAdminPath(pathname, locale)) return null;
 
-  const bookingsHref = locale ? `/${locale}/bookings` : "/bookings";
+  const onBookingsPage =
+    pathname === "/bookings" ||
+    (locale ? pathname === `/${locale}/bookings` : false);
+  const bookingsHref = locale
+    ? `/${locale}/bookings#booking-scheduler`
+    : "/bookings#booking-scheduler";
   const bookNowLabel = tCommon("bookNow");
 
   return (
@@ -78,26 +85,28 @@ export function FloatingBookNow() {
         <WhatsAppIcon aria-hidden="true" className="h-5 w-5" />
       </a>
 
-      {/* Book now — bottom right, primary pill button */}
-      <a
-        href={bookingsHref}
-        aria-label={t("bookLabel")}
-        data-testid="floating-book-now"
-        className={[
-          "hidden md:inline-flex fixed bottom-6 right-6 z-50 inline-flex h-12 items-center gap-2 rounded-full",
-          "bg-primary px-6 text-sm font-semibold text-primary-foreground",
-          "shadow-[0_10px_28px_-10px_rgba(180,94,62,0.55)]",
-          "transition-[transform,box-shadow,background-color] duration-200 ease-luxury",
-          reducedMotion
-            ? ""
-            : "motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0",
-          "hover:bg-primary/90",
-          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-        ].join(" ")}
-      >
-        <CalendarCheck aria-hidden="true" className="h-4 w-4" />
-        <span className="whitespace-nowrap">{bookNowLabel}</span>
-      </a>
+      {/* The persistent booking shortcut steps aside once the scheduler is open. */}
+      {!onBookingsPage ? (
+        <a
+          href={bookingsHref}
+          aria-label={t("bookLabel")}
+          data-testid="floating-book-now"
+          className={[
+            "hidden md:inline-flex fixed bottom-6 right-6 z-50 h-12 items-center gap-2 rounded-full",
+            "bg-primary px-6 text-sm font-semibold text-primary-foreground",
+            "shadow-[0_10px_28px_-10px_rgba(0,72,173,0.45)]",
+            "transition-[transform,box-shadow,background-color] duration-200 ease-luxury",
+            reducedMotion
+              ? ""
+              : "motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0",
+            "hover:bg-primary/90",
+            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+          ].join(" ")}
+        >
+          <CalendarCheck aria-hidden="true" className="h-4 w-4" />
+          <span className="whitespace-nowrap">{bookNowLabel}</span>
+        </a>
+      ) : null}
     </>
   );
 }

@@ -9,6 +9,7 @@ import { FadeIn } from "@/components/animations/fade-in";
 import { LineReveal, SectionEyebrow } from "@/components/animations";
 import { MassageOptionsSection } from "@/components/massage-options-section";
 import { PricingSection } from "@/components/pricing-section";
+import { SessionPriceList } from "@/components/session-price-list";
 import { CLINIKO_BOOKING_URL } from "@/lib/cliniko";
 
 export interface BookingsViewProps {
@@ -25,76 +26,106 @@ export interface BookingsViewProps {
  */
 export function BookingsView({ locale }: BookingsViewProps) {
   const t = useTranslations("bookings");
+  const tFunnel = useTranslations("bookingFunnel");
 
   return (
     <div className="flex flex-col text-foreground">
-      {/* Hero */}
+      {/* Concise hero with prices and a direct route to the scheduler. */}
       <section
         aria-labelledby="bookings-hero-title"
         className="border-b border-border"
       >
-        <div className="mx-auto flex max-w-3xl flex-col items-center gap-5 px-6 py-14 text-center sm:py-20">
-          <FadeIn direction="up" delay={0.1}>
-            <span className="inline-flex items-center gap-2 rounded-full border border-border bg-muted px-3 py-1 text-xs font-medium uppercase tracking-widest text-muted-foreground">
-              <Sparkles aria-hidden className="h-3.5 w-3.5" />
-              Online scheduler
-            </span>
-          </FadeIn>
+        <div className="mx-auto grid max-w-5xl items-center gap-8 px-6 py-10 sm:py-14 md:grid-cols-[minmax(0,1fr)_minmax(19rem,0.9fr)] md:gap-12">
+          <div className="flex flex-col items-start gap-5">
+            <FadeIn direction="up" delay={0.05}>
+              <span className="inline-flex items-center gap-2 rounded-full border border-border bg-muted px-3 py-1 text-xs font-medium uppercase tracking-widest text-muted-foreground">
+                <Sparkles aria-hidden className="h-3.5 w-3.5" />
+                {tFunnel("onlineScheduler")}
+              </span>
+            </FadeIn>
 
-          <FadeIn direction="up" delay={0.15}>
-            <h1
-              id="bookings-hero-title"
-              className="font-display text-3xl font-medium leading-snug tracking-tight sm:text-5xl md:text-6xl"
-            >
-              {t("title")}
-            </h1>
-          </FadeIn>
+            <FadeIn direction="up" delay={0.1}>
+              <div className="flex flex-col gap-4">
+                <h1
+                  id="bookings-hero-title"
+                  className="font-display text-3xl font-medium leading-tight tracking-tight sm:text-5xl"
+                >
+                  {t("title")}
+                </h1>
+                <p className="max-w-xl text-base leading-7 text-muted-foreground sm:text-lg">
+                  {t("intro")}
+                </p>
+              </div>
+            </FadeIn>
 
-          <FadeIn direction="up" delay={0.2}>
-            <p className="max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">
-              {t("intro")}
-            </p>
+            <FadeIn direction="up" delay={0.15} className="w-full sm:w-auto">
+              <Button
+                asChild
+                size="lg"
+                shimmer
+                className="group min-h-12 w-full rounded-full px-7 text-base sm:w-auto"
+              >
+                <a href="#booking-scheduler" data-testid="bookings-hero-cta">
+                  {tFunnel("chooseTime")}
+                  <ArrowRight
+                    aria-hidden
+                    className="ml-2 h-4 w-4 transition-transform duration-200 ease-luxury motion-safe:group-hover:translate-x-1 motion-safe:group-focus-visible:translate-x-1"
+                  />
+                </a>
+              </Button>
+            </FadeIn>
+          </div>
+
+          <FadeIn direction="left" delay={0.1}>
+            <article className="luxe-card rounded-2xl border border-border/80 bg-background p-5 sm:p-6">
+              <SectionEyebrow className="mb-3">
+                {tFunnel("priceEyebrow")}
+              </SectionEyebrow>
+              <h2 className="mb-5 font-display text-xl font-medium leading-tight sm:text-2xl">
+                {tFunnel("priceTitle")}
+              </h2>
+              <SessionPriceList
+                href="#booking-scheduler"
+                testId="bookings-quick-prices"
+              />
+              <p className="mt-4 text-xs leading-5 text-muted-foreground sm:text-sm">
+                {tFunnel("priceHint")}
+              </p>
+            </article>
           </FadeIn>
         </div>
       </section>
 
-      {/* Embedded Cliniko scheduler */}
-      <MassageOptionsSection
-        locale={locale}
-        namespace="bookings"
-        ariaLabelledById="bookings-massage-options-title"
-        showCta={false}
-      />
-
-      {/* Session fees — single sessions and ten-session packages */}
-      <PricingSection
-        locale={locale}
-        ariaLabelledById="bookings-pricing-title"
-        testId="bookings-pricing"
-      />
-
-      {/* Embedded Cliniko scheduler. On phones this is visually first
-          (order-first) so tapping "Book now" lands directly on the
-          scheduler instead of the marketing sections; on md+ the
-          original order is kept. DOM order is unchanged. */}
+      {/* The scheduler follows the concise hero on every screen size. */}
       <section
+        id="booking-scheduler"
         aria-labelledby="bookings-scheduler-title"
-        className="order-first bg-muted/30 md:order-none"
+        className="scroll-mt-24 bg-muted/30"
       >
-        <div className="mx-auto flex max-w-5xl flex-col gap-8 px-6 py-14 sm:py-20">
-          <h2 id="bookings-scheduler-title" className="sr-only">
-            {t("iframeTitle")}
-          </h2>
+        <div className="mx-auto flex max-w-5xl flex-col gap-6 px-4 py-8 sm:px-6 sm:py-12">
+          <FadeIn direction="up" duration={0.65}>
+            <div className="px-2 sm:px-0">
+              <SectionEyebrow className="mb-3">
+                {tFunnel("onlineScheduler")}
+              </SectionEyebrow>
+              <h2
+                id="bookings-scheduler-title"
+                className="font-display text-2xl font-medium leading-tight sm:text-3xl"
+              >
+                {tFunnel("schedulerTitle")}
+              </h2>
+              <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground sm:text-base">
+                {tFunnel("schedulerIntro")}
+              </p>
+            </div>
+          </FadeIn>
 
           <FadeIn direction="up" duration={0.8}>
-            <div className="luxe-card overflow-hidden rounded-2xl border border-border bg-background shadow-[0_18px_60px_-30px_rgba(63,42,22,0.35)]">
+            <div className="luxe-card overflow-hidden rounded-2xl border border-border bg-background shadow-[0_18px_60px_-30px_rgba(0,72,173,0.3)]">
               <iframe
                 title={t("iframeTitle")}
                 src={CLINIKO_BOOKING_URL}
-                loading="lazy"
-                // The Cliniko scheduler is a fully responsive widget;
-                // a tall viewport-height container keeps it comfortable
-                // on both phones and laptops.
+                loading="eager"
                 className="block h-[70vh] min-h-[28rem] w-full rounded-2xl border-0 bg-background"
                 data-testid="bookings-cliniko-iframe"
                 allow="payment"
@@ -113,7 +144,7 @@ export function BookingsView({ locale }: BookingsViewProps) {
               <p className="max-w-xl text-sm leading-7 text-muted-foreground sm:text-base">
                 {t("fallbackBody")}
               </p>
-              <Button asChild variant="outline" className="min-h-11 rounded-sm">
+              <Button asChild variant="outline" className="min-h-11 rounded-full">
                 <a
                   href={CLINIKO_BOOKING_URL}
                   target="_blank"
@@ -129,6 +160,21 @@ export function BookingsView({ locale }: BookingsViewProps) {
           </AnimatedSection>
         </div>
       </section>
+
+      {/* Treatment details and package pricing remain available below booking. */}
+      <MassageOptionsSection
+        locale={locale}
+        namespace="bookings"
+        ariaLabelledById="bookings-massage-options-title"
+        showCta={false}
+      />
+
+      {/* Session fees — single sessions and ten-session packages */}
+      <PricingSection
+        locale={locale}
+        ariaLabelledById="bookings-pricing-title"
+        testId="bookings-pricing"
+      />
 
       {/* Cancellation policy */}
       <section aria-labelledby="bookings-policy-title">
