@@ -21,8 +21,8 @@ import {
 } from "@/components/animations/stagger-children";
 import { SplitText } from "@/components/animations/split-text";
 import { MagneticButton } from "@/components/animations/magnetic-button";
-import { TiltCard } from "@/components/animations/tilt-card";
 import { ImageReveal } from "@/components/animations/image-reveal";
+import { SessionPriceList } from "@/components/session-price-list";
 import { LineReveal, SectionEyebrow } from "@/components/animations";
 import { MassageOptionsSection } from "@/components/massage-options-section";
 import { PricingSection } from "@/components/pricing-section";
@@ -49,10 +49,10 @@ export interface HomeViewProps {
  * credentials, course preview, and a featured testimonial) so the
  * animation primitives can run without crossing the server/client boundary.
  *
- * The page leads with massage: a prominent booking card sits directly
- * under the hero, flanked by a quiet, visually demoted courses companion
- * card. Practitioner training is further demoted to a small
- * course-interest note near the bottom of the page.
+ * The page leads with massage: the primary booking action and compact
+ * session pricing sit inside the hero, with direct links to the embedded
+ * scheduler. Practitioner training is demoted to a small course-interest
+ * note near the bottom of the page.
  */
 export function HomeView({
   locale,
@@ -61,13 +61,15 @@ export function HomeView({
   featuredTestimonial = null,
 }: HomeViewProps) {
   const t = useTranslations("home");
+  const tFunnel = useTranslations("bookingFunnel");
+  const schedulerHref = `/${locale}/bookings#booking-scheduler`;
 
   return (
     <div className="text-foreground">
-      {/* Hero — drifting-blob background, headline, and dual CTAs */}
+      {/* Hero — the booking action and single-session prices are visible immediately. */}
       <section
         aria-labelledby="home-hero-title"
-        className="relative isolate overflow-hidden text-foreground"
+        className="relative isolate overflow-hidden border-b border-border text-foreground"
       >
         <AnimatedHeroBackground />
         <div
@@ -75,119 +77,97 @@ export function HomeView({
           className="absolute inset-0 -z-10 bg-background/70 dark:bg-background/50"
         />
 
-        <div className="mx-auto flex max-w-5xl flex-col gap-8 px-6 pb-16 pt-16 sm:pb-20 sm:pt-24">
-          <FadeIn duration={0.7}>
-            <Image
-              src="/assets/logo.png"
-              alt={t("hero.logoAlt")}
-              width={485}
-              height={279}
-              priority
-              className="h-20 w-auto object-contain opacity-90 sm:h-24"
-            />
-          </FadeIn>
-
-          <AnimatedSection
-            direction="up"
-            distance={48}
-            duration={0.9}
-            delay={0.1}
-            className="flex flex-col gap-6"
-          >
-            <h1
-              id="home-hero-title"
-              className="max-w-3xl font-display text-3xl font-medium leading-snug tracking-tight text-foreground sm:text-5xl md:text-6xl"
-            >
-              <SplitText
-                text={t("hero.title")}
-                stagger={70}
-                offset={24}
-                duration={700}
+        <div className="mx-auto grid max-w-6xl items-center gap-9 px-6 py-10 sm:py-16 lg:grid-cols-[minmax(0,1.08fr)_minmax(20rem,0.92fr)] lg:gap-16 lg:py-20">
+          <div className="flex flex-col items-start gap-6">
+            <FadeIn duration={0.7}>
+              <Image
+                src="/assets/logo.png"
+                alt={t("hero.logoAlt")}
+                width={485}
+                height={279}
+                priority
+                className="h-14 w-auto object-contain opacity-90 sm:h-20"
               />
-            </h1>
-            <p className="max-w-2xl text-base leading-7 text-foreground/80 sm:text-lg">
-              {t("hero.subtitle")}
-            </p>
-          </AnimatedSection>
-        </div>
-      </section>
+            </FadeIn>
 
-      {/* Booking card — the prominent action, with a quiet courses companion */}
-      <section
-        aria-labelledby="home-booking-title"
-        className="border-b border-border"
-      >
-        <div className="mx-auto grid max-w-5xl gap-6 px-6 py-14 sm:py-20 md:grid-cols-2 md:gap-8">
-          <FadeIn direction="up" className="h-full">
-            <TiltCard
-              maxTiltX={4}
-              maxTiltY={4}
-              className="h-full"
-              innerClassName="h-full"
+            <AnimatedSection
+              direction="up"
+              distance={40}
+              duration={0.9}
+              delay={0.1}
+              className="flex flex-col items-start gap-5"
             >
-              <article
-                data-testid="home-choice-massage"
-                className="luxe-card luxe-card--hover flex h-full flex-col items-center justify-center gap-6 rounded-2xl border border-border bg-background p-7 text-center sm:p-10"
+              <SectionEyebrow>{tFunnel("eyebrow")}</SectionEyebrow>
+              <h1
+                id="home-hero-title"
+                className="max-w-3xl font-display text-3xl font-medium leading-tight tracking-tight text-foreground sm:text-5xl lg:text-6xl"
               >
-                <div className="flex flex-col items-center gap-3">
-                  <SectionEyebrow>{t("booking.eyebrow")}</SectionEyebrow>
-                  <h2
-                    id="home-booking-title"
-                    className="font-display text-2xl font-medium leading-snug tracking-tight text-foreground sm:text-3xl lg:text-4xl"
-                  >
-                    {t("booking.title")}
-                  </h2>
-                  <p className="max-w-xl text-base leading-7 text-muted-foreground">
-                    {t("booking.body")}
-                  </p>
-                </div>
-                <MagneticButton>
+                <SplitText
+                  text={t("hero.title")}
+                  stagger={70}
+                  offset={24}
+                  duration={700}
+                />
+              </h1>
+              <p className="max-w-2xl text-base leading-7 text-foreground/80 sm:text-lg">
+                {t("hero.subtitle")}
+              </p>
+            </AnimatedSection>
+
+            <FadeIn direction="up" delay={0.2} className="w-full sm:w-auto">
+              <div className="flex flex-col items-start gap-3">
+                <MagneticButton
+                  className="w-full sm:w-auto"
+                  innerClassName="w-full sm:w-auto"
+                >
                   <Button
                     asChild
                     size="lg"
                     shimmer
-                    className="min-h-11 rounded-sm"
+                    className="group min-h-12 w-full rounded-full px-7 text-base sm:w-auto"
                   >
                     <a
-                      href={`/${locale}/bookings`}
-                      data-testid="home-choice-massage-cta"
+                      href={schedulerHref}
+                      data-testid="home-hero-booking-cta"
                     >
-                      <Sparkles aria-hidden className="mr-2 h-4 w-4" />
-                      {t("booking.cta")}
-                      <ArrowRight aria-hidden className="ml-2 h-4 w-4" />
+                      {tFunnel("cta")}
+                      <ArrowRight
+                        aria-hidden
+                        className="ml-2 h-4 w-4 transition-transform duration-200 ease-luxury motion-safe:group-hover:translate-x-1 motion-safe:group-focus-visible:translate-x-1"
+                      />
                     </a>
                   </Button>
                 </MagneticButton>
-              </article>
-            </TiltCard>
-          </FadeIn>
+                <p className="text-xs leading-5 text-muted-foreground sm:text-sm">
+                  {tFunnel("ctaHint")}
+                </p>
+              </div>
+            </FadeIn>
+          </div>
 
-          <FadeIn direction="up" delay={0.15} className="h-full">
-            <article
-              data-testid="home-courses-card"
-              className="flex h-full flex-col items-start justify-center gap-3 rounded-2xl border border-border/70 bg-muted/50 p-7 text-left sm:p-8"
-            >
-              <SectionEyebrow>{t("coursesNext.eyebrow")}</SectionEyebrow>
-              <h3 className="font-display text-lg font-medium leading-snug tracking-tight text-foreground sm:text-xl">
-                {t("coursesNext.heading")}
-              </h3>
-              <p className="max-w-md text-sm leading-6 text-muted-foreground">
-                {t("coursesNext.body")}
-              </p>
-              <Button
-                asChild
-                variant="outline"
-                size="sm"
-                className="mt-2 rounded-sm"
-              >
-                <a
-                  href={`/${locale}/contact`}
-                  data-testid="home-courses-card-cta"
-                >
-                  {t("coursesNext.cta")}
-                  <ArrowRight aria-hidden className="ml-2 h-4 w-4" />
-                </a>
-              </Button>
+          <FadeIn direction="left" delay={0.15} duration={0.85}>
+            <article className="luxe-card relative overflow-hidden rounded-[2rem] border border-border/80 bg-background/85 p-5 shadow-[0_24px_70px_-38px_rgba(0,72,173,0.5)] backdrop-blur-sm sm:p-7">
+              <div
+                aria-hidden
+                className="pointer-events-none absolute -right-16 -top-20 h-44 w-44 rounded-full bg-primary/10 blur-3xl"
+              />
+              <div className="relative flex flex-col gap-5">
+                <div>
+                  <SectionEyebrow className="mb-3">
+                    {tFunnel("priceEyebrow")}
+                  </SectionEyebrow>
+                  <h2 className="font-display text-2xl font-medium leading-tight tracking-tight sm:text-3xl">
+                    {tFunnel("priceTitle")}
+                  </h2>
+                </div>
+                <SessionPriceList
+                  href={schedulerHref}
+                  testId="home-quick-prices"
+                />
+                <p className="text-xs leading-5 text-muted-foreground sm:text-sm">
+                  {tFunnel("priceHint")}
+                </p>
+              </div>
             </article>
           </FadeIn>
         </div>
@@ -435,10 +415,13 @@ export function HomeView({
             </p>
             <div className="flex flex-wrap justify-center gap-3 pt-2">
               <MagneticButton>
-                <Button asChild size="lg" shimmer className="rounded-sm">
-                  <a href={`/${locale}/bookings`}>
+                <Button asChild size="lg" shimmer className="group min-h-12 rounded-full">
+                  <a href={schedulerHref}>
                     {t("cta.primaryCta")}
-                    <ArrowRight aria-hidden className="ml-2 h-4 w-4" />
+                    <ArrowRight
+                      aria-hidden
+                      className="ml-2 h-4 w-4 transition-transform duration-200 ease-luxury motion-safe:group-hover:translate-x-1 motion-safe:group-focus-visible:translate-x-1"
+                    />
                   </a>
                 </Button>
               </MagneticButton>
