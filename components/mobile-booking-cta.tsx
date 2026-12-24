@@ -35,7 +35,7 @@ export function MobileBookingCta() {
 
   return (
     <div
-      className="md:hidden fixed inset-x-0 bottom-0 z-40 border-t border-zinc-200 bg-background/95 px-4 pt-3 shadow-[0_-4px_12px_rgba(0,0,0,0.06)] backdrop-blur supports-[backdrop-filter]:bg-background/80 dark:border-zinc-800"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-border/70 bg-background/90 px-4 pt-3 shadow-[0_-8px_30px_rgba(15,23,42,0.06)] backdrop-blur-xl motion-safe:animate-in motion-safe:slide-in-from-bottom-4 motion-safe:fade-in motion-safe:duration-500 md:hidden"
       style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}
     >
       <a

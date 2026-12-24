@@ -47,12 +47,15 @@ export function LanguageSwitcher({
   }, [pathname]);
 
   const isDrawer = variant === "drawer";
+  const currentLocale = locales.find(
+    (locale) => pathname === `/${locale}` || pathname.startsWith(`/${locale}/`),
+  );
 
   return (
     <div
       className={cn(
-        "flex items-center gap-2 text-sm",
-        isDrawer && "flex-col items-stretch gap-2"
+        "flex items-center rounded-full border border-border/80 bg-muted/50 p-0.5 text-sm",
+        isDrawer && "w-full"
       )}
       aria-label={ariaLabel}
     >
@@ -63,11 +66,12 @@ export function LanguageSwitcher({
             href={href}
             onClick={onNavigate}
             aria-label={switchToTemplate.replace("{label}", label)}
+            aria-current={currentLocale === locale ? "true" : undefined}
             className={cn(
-              "rounded-full border border-zinc-300 transition-[color,border-color,background-color] duration-300 ease-luxury hover:border-primary/70 hover:text-primary dark:border-zinc-700 dark:text-zinc-300 dark:hover:border-zinc-500 dark:hover:text-zinc-50",
-              isDrawer
-                ? "min-h-11 px-4 py-3 text-center text-sm font-medium text-zinc-800 dark:text-zinc-100"
-                : "min-h-11 inline-flex items-center justify-center px-3 text-zinc-700"
+              "inline-flex min-h-11 flex-1 items-center justify-center rounded-full px-3 text-center font-medium text-muted-foreground transition-[color,background-color,box-shadow] duration-200 ease-luxury hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+              currentLocale === locale &&
+                "bg-background text-foreground shadow-sm",
+              isDrawer && "px-4 py-3"
             )}
           >
             {showLabel ? label : short}

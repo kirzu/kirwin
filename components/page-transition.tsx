@@ -1,6 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
+import { usePathname } from "next/navigation";
 
 export interface PageTransitionProps {
   children: ReactNode;
@@ -9,22 +10,19 @@ export interface PageTransitionProps {
 }
 
 /**
- * Route wrapper.
- *
- * This component used to fade the whole page out and back in on every App
- * Router route change. That competed with the per-section entrance
- * animations (every section has its own GSAP reveal), so navigating made
- * content visibly appear → vanish → appear again: a double "pop in".
- *
- * Page-level motion is now owned entirely by those section reveals, which
- * already give each page a deliberate entrance without fighting each
- * other. This wrapper is kept so the layout structure stays stable (and so
- * a page-level transition can be reintroduced later — if it is, the
- * section reveals must be delayed until it has finished).
+ * A short opacity-only transition gives route changes spatial continuity
+ * without competing with the transform-based section reveals beneath it.
+ * The global reduced-motion rule disables the effect entirely.
  */
 export function PageTransition({ children, className }: PageTransitionProps) {
+  const pathname = usePathname();
+
   return (
-    <div className={className} data-page-transition="none">
+    <div
+      key={pathname}
+      className={["page-transition", className].filter(Boolean).join(" ")}
+      data-page-transition="fade"
+    >
       {children}
     </div>
   );

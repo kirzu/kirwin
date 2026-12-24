@@ -24,10 +24,10 @@ export function StaggerChildren({
   children,
   className,
   childClassName,
-  stagger = 0.1,
-  duration = 0.7,
+  stagger = 0.06,
+  duration = 0.6,
   delay = 0,
-  y = 30,
+  y = 20,
   once = true,
   amount = 0.2,
 }: StaggerChildrenProps) {
@@ -49,10 +49,11 @@ export function StaggerChildren({
 
       gsap.fromTo(
         items,
-        { opacity: 0, y },
+        { opacity: 0, y, scale: 0.985 },
         {
           opacity: 1,
           y: 0,
+          scale: 1,
           duration,
           delay,
           stagger,

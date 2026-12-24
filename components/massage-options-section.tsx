@@ -124,9 +124,9 @@ export function MassageOptionsSection({
         </FadeIn>
 
         <StaggerChildren
-          className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
-          stagger={0.08}
-          y={24}
+          className="grid gap-x-8 gap-y-2 sm:grid-cols-2 lg:grid-cols-3"
+          stagger={0.06}
+          y={20}
         >
           {ORDER.map((key) => {
             const Icon = ICONS[key];
@@ -134,15 +134,13 @@ export function MassageOptionsSection({
               <StaggerItem key={key} className="h-full">
                 <article
                   data-testid={`massage-option-${key}`}
-                  className="luxe-card flex h-full flex-col gap-4 rounded-2xl border border-border bg-background p-6"
+                  className="group flex h-full flex-col gap-3 border-t border-border py-6"
                 >
-                  <span
+                  <Icon
                     aria-hidden
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-muted text-primary"
-                  >
-                    <Icon className="h-5 w-5" />
-                  </span>
-                  <h3 className="font-sans text-lg font-medium leading-snug text-foreground">
+                    className="h-5 w-5 text-primary transition-transform duration-200 ease-luxury motion-safe:group-hover:-translate-y-0.5"
+                  />
+                  <h3 className="font-sans text-lg font-medium leading-snug text-foreground transition-colors duration-200 group-hover:text-primary">
                     {t(`${key}.title`)}
                   </h3>
                   <p className="text-sm leading-7 text-muted-foreground">
@@ -162,7 +160,7 @@ export function MassageOptionsSection({
             delay={0.05}
             className="flex flex-col items-center gap-3 pt-2 text-center"
           >
-            <Button asChild size="lg" className="min-h-11 rounded-sm">
+            <Button asChild size="lg" className="min-h-11 rounded-full">
               <a href={`/${locale}/bookings`} data-testid="massage-options-cta">
                 {ctaLabel ?? tCommon("bookNow")}
               </a>

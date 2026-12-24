@@ -34,9 +34,9 @@ export function CookieBanner() {
     <div
       role="region"
       aria-label={t("accept")}
-      className="fixed inset-x-0 bottom-[4.5rem] z-50 px-4 pb-4 sm:px-6 sm:pb-6 md:bottom-0"
+      className="fixed inset-x-0 bottom-[4.5rem] z-50 px-4 pb-4 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-3 motion-safe:duration-300 sm:px-6 sm:pb-6 md:bottom-0"
     >
-      <div className="mx-auto flex max-w-3xl flex-col items-start gap-3 rounded-sm border border-zinc-200 bg-muted/95 px-4 py-3 text-xs text-muted-foreground shadow-sm backdrop-blur supports-[backdrop-filter]:bg-muted/80 dark:border-zinc-800 dark:bg-zinc-900/90 sm:flex-row sm:items-center sm:gap-4 sm:text-sm">
+      <div className="mx-auto flex max-w-3xl flex-col items-start gap-3 rounded-2xl border border-border/80 bg-background/95 px-5 py-4 text-xs text-muted-foreground shadow-[0_16px_50px_-24px_rgba(15,23,42,0.3)] backdrop-blur-xl sm:flex-row sm:items-center sm:gap-4 sm:text-sm">
         <p className="flex-1 leading-relaxed">{t("message")}</p>
         <button
           type="button"
@@ -49,7 +49,7 @@ export function CookieBanner() {
             }
             setVisible(false);
           }}
-          className="inline-flex h-9 shrink-0 items-center justify-center rounded-sm bg-primary px-4 text-xs font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-primary px-5 text-xs font-medium text-primary-foreground transition-[background-color,transform] duration-200 hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 motion-safe:active:scale-[0.98]"
         >
           {t("accept")}
         </button>

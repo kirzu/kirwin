@@ -70,7 +70,8 @@ export function FloatingBookNow() {
         aria-label={t("whatsappLabel")}
         data-testid="floating-whatsapp"
         className={[
-          "fixed bottom-[4.75rem] md:bottom-6 left-6 z-50 inline-flex h-12 w-12 items-center justify-center",
+          `fixed ${onBookingsPage ? "bottom-6" : "bottom-[5rem]"} md:bottom-6 left-4 sm:left-6 z-30 inline-flex h-12 w-12 items-center justify-center`,
+          "motion-safe:animate-in motion-safe:fade-in motion-safe:zoom-in-95 motion-safe:duration-500",
           "rounded-full border border-zinc-200 bg-background text-foreground",
           "shadow-[0_8px_24px_-8px_rgba(63,42,22,0.35)]",
           "transition-[transform,box-shadow,background-color] duration-200 ease-luxury",

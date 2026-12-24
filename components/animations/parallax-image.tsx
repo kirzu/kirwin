@@ -48,22 +48,27 @@ export function ParallaxImage({
         return;
       }
 
-      const yMovement = containerRef.current.offsetHeight * speed;
+      const media = gsap.matchMedia();
+      media.add("(min-width: 768px)", () => {
+        if (!containerRef.current || !imageRef.current) return;
+        const yMovement = containerRef.current.offsetHeight * speed;
 
-      gsap.fromTo(
-        imageRef.current,
-        { y: -yMovement },
-        {
-          y: yMovement,
-          ease: "none",
-          scrollTrigger: {
-            trigger: containerRef.current,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: true,
-          },
-        }
-      );
+        gsap.fromTo(
+          imageRef.current,
+          { y: -yMovement },
+          {
+            y: yMovement,
+            ease: "none",
+            scrollTrigger: {
+              trigger: containerRef.current,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 0.6,
+            },
+          }
+        );
+      });
+      return () => media.revert();
     },
     { scope: containerRef, dependencies: [reducedMotion, speed] }
   );

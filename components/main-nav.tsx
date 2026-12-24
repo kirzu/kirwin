@@ -64,20 +64,26 @@ export function MainNav({
         isVertical ? "flex flex-col gap-1" : "flex items-center gap-4",
       )}
     >
-      {items.map(({ href, key }) => {
+      {items.map(({ href, key }, index) => {
         const isActive = isActiveRoute(pathname, href, locale, key);
         const linkClass = isVertical
           ? isActive
-            ? "block w-full rounded-sm border-l-4 border-primary bg-primary/10 px-4 py-3 min-h-11 text-base font-medium text-primary"
-            : "block w-full rounded-sm border-l-4 border-transparent px-4 py-3 min-h-11 text-base font-medium text-zinc-800 transition-colors hover:bg-muted hover:text-primary dark:text-zinc-100"
+            ? "block w-full rounded-xl bg-primary/10 px-4 py-3 min-h-11 text-base font-medium text-primary"
+            : "block w-full rounded-xl px-4 py-3 min-h-11 text-base font-medium text-zinc-800 transition-colors hover:bg-muted hover:text-primary dark:text-zinc-100"
           : [
-              "group nav-link relative inline-flex items-center rounded-sm px-2 pb-1.5 pt-0.5 text-sm font-medium transition-colors duration-300 ease-luxury",
+              "group nav-link relative inline-flex items-center rounded-full px-3 pb-1.5 pt-0.5 text-sm font-medium transition-colors duration-300 ease-luxury",
               isActive
                 ? "text-primary"
                 : "text-zinc-700 hover:text-primary dark:text-zinc-300 dark:hover:text-zinc-50",
             ].join(" ");
         return (
-          <li key={key} className={isVertical ? "w-full" : undefined}>
+          <li
+            key={key}
+            className={isVertical
+              ? "w-full motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-right-2 motion-safe:duration-300"
+              : undefined}
+            style={isVertical ? { animationDelay: `${index * 40}ms` } : undefined}
+          >
             <Link
               href={href}
               aria-current={isActive ? "page" : undefined}

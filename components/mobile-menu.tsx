@@ -82,7 +82,7 @@ export function MobileMenu({
         <SheetContent
           id="mobile-menu-drawer"
           side="right"
-          className="flex w-full max-w-xs flex-col gap-0 p-0 sm:max-w-sm"
+          className="flex w-full max-w-xs flex-col gap-0 border-border/80 bg-background/95 p-0 backdrop-blur-xl sm:max-w-sm"
           data-testid="mobile-menu-drawer"
         >
           <SheetHeader className="border-b border-border px-6 py-5">
@@ -121,7 +121,7 @@ export function MobileMenu({
                 rel="noreferrer noopener"
                 onClick={close}
                 aria-label={tFooter("social.instagramLabel")}
-                className="inline-flex h-11 items-center gap-2 rounded-sm px-3 text-base font-medium text-foreground transition-colors hover:bg-muted hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                className="inline-flex h-11 items-center gap-2 rounded-xl px-3 text-base font-medium text-foreground transition-colors hover:bg-muted hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                 data-testid="mobile-menu-instagram"
               >
                 <Instagram aria-hidden="true" className="h-5 w-5" />

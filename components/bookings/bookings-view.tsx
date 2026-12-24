@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, ExternalLink, Mail, Sparkles } from "lucide-react";
+import { ArrowRight, ExternalLink, Mail } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { Locale } from "@/i18n.config";
 import { Button } from "@/components/ui/button";
@@ -8,7 +8,6 @@ import { AnimatedSection } from "@/components/animations/animated-section";
 import { FadeIn } from "@/components/animations/fade-in";
 import { LineReveal, SectionEyebrow } from "@/components/animations";
 import { MassageOptionsSection } from "@/components/massage-options-section";
-import { PricingSection } from "@/components/pricing-section";
 import { SessionPriceList } from "@/components/session-price-list";
 import { CLINIKO_BOOKING_URL } from "@/lib/cliniko";
 
@@ -31,29 +30,30 @@ export function BookingsView({ locale }: BookingsViewProps) {
 
   return (
     <div className="flex flex-col text-foreground">
-      {/* Concise hero with prices and a direct route to the scheduler. */}
+      {/* One calm introduction, one complete price panel, then the scheduler. */}
       <section
         aria-labelledby="bookings-hero-title"
-        className="border-b border-border"
+        className="relative isolate overflow-hidden border-b border-border"
       >
-        <div className="mx-auto grid max-w-6xl items-center gap-8 px-6 py-10 sm:py-14 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-10">
-          <div className="flex flex-col items-start gap-5">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -right-24 -top-32 -z-10 h-80 w-80 rounded-full bg-primary/[0.05] blur-3xl"
+        />
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-12 sm:px-8 sm:py-16 xl:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] xl:gap-14 xl:py-20">
+          <div className="flex max-w-xl flex-col items-start gap-6">
             <FadeIn direction="up" delay={0.05}>
-              <span className="inline-flex items-center gap-2 rounded-full border border-border bg-muted px-3 py-1 text-xs font-medium uppercase tracking-widest text-muted-foreground">
-                <Sparkles aria-hidden className="h-3.5 w-3.5" />
-                {tFunnel("onlineScheduler")}
-              </span>
+              <SectionEyebrow>{tFunnel("onlineScheduler")}</SectionEyebrow>
             </FadeIn>
 
             <FadeIn direction="up" delay={0.1}>
-              <div className="flex flex-col gap-4">
+              <div className="flex flex-col gap-5">
                 <h1
                   id="bookings-hero-title"
-                  className="font-display text-3xl font-medium leading-tight tracking-tight sm:text-5xl"
+                  className="font-display text-4xl font-medium tracking-tight sm:text-6xl"
                 >
                   {t("title")}
                 </h1>
-                <p className="max-w-xl text-base leading-7 text-muted-foreground sm:text-lg">
+                <p className="max-w-lg text-base leading-7 text-muted-foreground sm:text-lg">
                   {t("intro")}
                 </p>
               </div>
@@ -64,7 +64,7 @@ export function BookingsView({ locale }: BookingsViewProps) {
                 asChild
                 size="lg"
                 shimmer
-                className="group min-h-12 w-full rounded-full px-7 text-base sm:w-auto"
+                className="group min-h-12 w-full px-7 text-base sm:w-auto"
               >
                 <a href="#booking-scheduler" data-testid="bookings-hero-cta">
                   {tFunnel("chooseTime")}
@@ -77,63 +77,65 @@ export function BookingsView({ locale }: BookingsViewProps) {
             </FadeIn>
           </div>
 
-          <FadeIn direction="left" delay={0.1}>
-            <div className="grid gap-4 xl:grid-cols-2">
-              <article className="luxe-card h-full rounded-2xl border border-border/80 bg-background p-5 sm:p-6">
-                <SectionEyebrow className="mb-3">
-                  {tFunnel("priceEyebrow")}
-                </SectionEyebrow>
-                <h2 className="mb-5 font-display text-xl font-medium leading-tight sm:text-2xl">
-                  {tFunnel("priceTitle")}
-                </h2>
-                <SessionPriceList
-                  href="#booking-scheduler"
-                  testId="bookings-quick-prices"
-                />
-                <p className="mt-4 text-xs leading-5 text-muted-foreground sm:text-sm">
-                  {tFunnel("priceHint")}
-                </p>
-              </article>
+          <FadeIn direction="left" delay={0.12}>
+            <div className="luxe-card rounded-[1.75rem] border border-border/80 bg-background/90 p-5 sm:p-8">
+              <div className="grid gap-8 sm:grid-cols-2 sm:gap-0">
+                <article className="sm:pr-8">
+                  <SectionEyebrow className="mb-3">
+                    {tFunnel("priceEyebrow")}
+                  </SectionEyebrow>
+                  <h2 className="mb-3 font-display text-2xl font-medium sm:text-3xl">
+                    {tFunnel("priceTitle")}
+                  </h2>
+                  <SessionPriceList
+                    href="#booking-scheduler"
+                    testId="bookings-quick-prices"
+                  />
+                  <p className="mt-4 text-xs leading-5 text-muted-foreground">
+                    {tFunnel("priceHint")}
+                  </p>
+                </article>
 
-              <article
-                id="package-prices"
-                data-testid="bookings-quick-packages"
-                className="luxe-card h-full scroll-mt-24 rounded-2xl border border-border/80 bg-background p-5 sm:p-6"
-              >
-                <SectionEyebrow className="mb-3">
-                  {tFunnel("packageEyebrow")}
-                </SectionEyebrow>
-                <h2 className="mb-5 font-display text-xl font-medium leading-tight sm:text-2xl">
-                  {tFunnel("packageTitle")}
-                </h2>
-                <dl className="flex flex-col">
-                  <div
-                    data-testid="bookings-quick-packages-60"
-                    className="border-b border-border py-4 first:pt-0"
-                  >
-                    <dt className="text-sm font-medium leading-5 text-muted-foreground">
-                      {tPricing("package60")}
-                    </dt>
-                    <dd className="mt-2 font-display text-xl font-semibold tracking-tight text-foreground">
-                      {tPricing("pricePackage60")}
-                    </dd>
-                  </div>
-                  <div
-                    data-testid="bookings-quick-packages-90"
-                    className="pt-4"
-                  >
-                    <dt className="text-sm font-medium leading-5 text-muted-foreground">
-                      {tPricing("package90")}
-                    </dt>
-                    <dd className="mt-2 font-display text-xl font-semibold tracking-tight text-foreground">
-                      {tPricing("pricePackage90")}
-                    </dd>
-                  </div>
-                </dl>
-                <p className="mt-4 text-xs leading-5 text-muted-foreground sm:text-sm">
-                  {tPricing("footnote")}
-                </p>
-              </article>
+                <article
+                  id="package-prices"
+                  data-testid="bookings-quick-packages"
+                  className="scroll-mt-28 border-t border-border pt-8 sm:border-l sm:border-t-0 sm:pl-8 sm:pt-0"
+                >
+                  <SectionEyebrow className="mb-3">
+                    {tFunnel("packageEyebrow")}
+                  </SectionEyebrow>
+                  <h2 className="mb-3 font-display text-2xl font-medium sm:text-3xl">
+                    {tFunnel("packageTitle")}
+                  </h2>
+                  <dl className="flex flex-col">
+                    <div
+                      data-testid="bookings-quick-packages-60"
+                      className="border-b border-border py-4 first:pt-0"
+                    >
+                      <dt className="text-sm font-medium leading-5 text-muted-foreground">
+                        {tPricing("package60")}
+                      </dt>
+                      <dd className="mt-1 font-display text-xl font-medium tracking-tight text-foreground">
+                        {tPricing("pricePackage60")}
+                      </dd>
+                    </div>
+                    <div
+                      data-testid="bookings-quick-packages-90"
+                      className="pt-4"
+                    >
+                      <dt className="text-sm font-medium leading-5 text-muted-foreground">
+                        {tPricing("package90")}
+                      </dt>
+                      <dd className="mt-1 font-display text-xl font-medium tracking-tight text-foreground">
+                        {tPricing("pricePackage90")}
+                      </dd>
+                    </div>
+                  </dl>
+                  <p className="mt-4 text-xs leading-5 text-muted-foreground">
+                    {tPricing("footnote")}
+                  </p>
+                </article>
+              </div>
             </div>
           </FadeIn>
         </div>
@@ -176,18 +178,12 @@ export function BookingsView({ locale }: BookingsViewProps) {
             </div>
           </FadeIn>
 
-          <AnimatedSection
-            direction="up"
-            distance={20}
-            duration={0.7}
-            delay={0.1}
-          >
-            <div className="flex flex-col items-center gap-3 text-center">
-              <SectionEyebrow>{t("fallbackTitle")}</SectionEyebrow>
-              <p className="max-w-xl text-sm leading-7 text-muted-foreground sm:text-base">
+          <AnimatedSection direction="up" distance={16} delay={0.05}>
+            <div className="flex flex-col gap-4 border-t border-border px-2 pt-6 sm:flex-row sm:items-center sm:justify-between sm:px-0">
+              <p className="max-w-xl text-sm leading-6 text-muted-foreground">
                 {t("fallbackBody")}
               </p>
-              <Button asChild variant="outline" className="min-h-11 rounded-full">
+              <Button asChild variant="ghost" className="self-start sm:self-auto">
                 <a
                   href={CLINIKO_BOOKING_URL}
                   target="_blank"
@@ -210,13 +206,6 @@ export function BookingsView({ locale }: BookingsViewProps) {
         namespace="bookings"
         ariaLabelledById="bookings-massage-options-title"
         showCta={false}
-      />
-
-      {/* Session fees — single sessions and ten-session packages */}
-      <PricingSection
-        locale={locale}
-        ariaLabelledById="bookings-pricing-title"
-        testId="bookings-pricing"
       />
 
       {/* Cancellation policy */}
@@ -246,7 +235,7 @@ export function BookingsView({ locale }: BookingsViewProps) {
             </p>
           </FadeIn>
           <FadeIn direction="up" delay={0.1}>
-            <Button asChild variant="outline" className="min-h-11 rounded-sm">
+            <Button asChild variant="outline" className="min-h-11 rounded-full">
               <a href={`/${locale}/contact`}>
                 <Mail aria-hidden className="mr-2 h-4 w-4" />
                 {t("afterCta")}

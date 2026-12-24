@@ -25,7 +25,6 @@ import { ImageReveal } from "@/components/animations/image-reveal";
 import { SessionPriceList } from "@/components/session-price-list";
 import { LineReveal, SectionEyebrow } from "@/components/animations";
 import { MassageOptionsSection } from "@/components/massage-options-section";
-import { PricingSection } from "@/components/pricing-section";
 import { AnimatedHeroBackground } from "./animated-hero-background";
 
 const trainingIcons = [Compass, Hand, Target, ClipboardCheck] as const;
@@ -78,7 +77,7 @@ export function HomeView({
           className="absolute inset-0 -z-10 bg-background/70 dark:bg-background/50"
         />
 
-        <div className="mx-auto grid max-w-6xl items-center gap-9 px-6 py-10 sm:py-16 lg:grid-cols-[minmax(0,1.08fr)_minmax(20rem,0.92fr)] lg:gap-16 lg:py-20">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[minmax(0,1.08fr)_minmax(20rem,0.92fr)] lg:gap-16 lg:py-20">
           <div className="flex flex-col items-start gap-6">
             <FadeIn duration={0.7}>
               <Image
@@ -141,8 +140,8 @@ export function HomeView({
                 </MagneticButton>
                 <Button
                   asChild
-                  variant="outline"
-                  className="group min-h-11 w-full rounded-full px-6 sm:w-auto"
+                  variant="ghost"
+                  className="group -ml-4 min-h-11 px-4 text-sm"
                 >
                   <a href={packagesHref} data-testid="home-package-cta">
                     {tFunnel("packageCta")}
@@ -160,11 +159,7 @@ export function HomeView({
           </div>
 
           <FadeIn direction="left" delay={0.15} duration={0.85}>
-            <article className="luxe-card relative overflow-hidden rounded-[2rem] border border-border/80 bg-background/85 p-5 shadow-[0_24px_70px_-38px_rgba(0,72,173,0.5)] backdrop-blur-sm sm:p-7">
-              <div
-                aria-hidden
-                className="pointer-events-none absolute -right-16 -top-20 h-44 w-44 rounded-full bg-primary/10 blur-3xl"
-              />
+            <article className="luxe-card relative overflow-hidden rounded-[1.75rem] border border-border/80 bg-background/90 p-6 sm:p-8">
               <div className="relative flex flex-col gap-5">
                 <div>
                   <SectionEyebrow className="mb-3">
@@ -193,13 +188,6 @@ export function HomeView({
         namespace="home"
         ariaLabelledById="home-massage-options-title"
         showCta={false}
-      />
-
-      {/* Session fees — a quiet pricing strip so visitors see fees without leaving the homepage. */}
-      <PricingSection
-        locale={locale}
-        ariaLabelledById="home-pricing-title"
-        testId="home-pricing"
       />
 
       {/* What we offer — short training summary */}
@@ -257,7 +245,7 @@ export function HomeView({
             <ImageReveal
               direction="right"
               duration={900}
-              className="overflow-hidden rounded-tl-3xl rounded-br-3xl rounded-tr-lg rounded-bl-lg border border-border"
+              className="overflow-hidden rounded-3xl border border-border"
             >
               <figure>
                 <div className="relative aspect-[4/5] w-full">
@@ -341,7 +329,7 @@ export function HomeView({
           <FadeIn direction="up" delay={0.1}>
             <figure className="grid gap-8 border-t border-border pt-8 md:grid-cols-[auto_1fr] md:items-start">
               {featuredTestimonial?.imageUrl ? (
-                <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-sm border border-border bg-muted">
+                <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-full border border-border bg-muted">
                   <Image
                     src={featuredTestimonial.imageUrl}
                     alt={t("testimonials.imageAlt", {
@@ -355,7 +343,7 @@ export function HomeView({
               ) : (
                 <div
                   aria-hidden
-                  className="flex h-20 w-20 shrink-0 items-center justify-center rounded-sm border border-border bg-muted"
+                  className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full border border-border bg-muted"
                 >
                   <Sparkles className="h-6 w-6 text-primary" />
                 </div>

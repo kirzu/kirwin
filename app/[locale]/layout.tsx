@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Inter, Manrope } from "next/font/google";
+import { Manrope, Newsreader } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -14,26 +14,21 @@ import { CookieBanner } from "@/components/cookie-banner";
 import { MobileBookingCta } from "@/components/mobile-booking-cta";
 import { FloatingBookNow } from "@/components/floating-book-now";
 import { ScrollProgress } from "@/components/scroll-progress";
-import { FilmGrain } from "@/components/film-grain";
 import { PageTransition } from "@/components/page-transition";
 import { Instagram } from "lucide-react";
 import "../globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
+const sans = Manrope({
+  variable: "--font-sans",
   subsets: ["latin"],
+  display: "swap",
 });
 
-/**
- * Display sans for headings, hero copy, and decorative type. Manrope is a
- * modern geometric sans that pairs well with Inter. Wired into
- * `--font-display` so `font-display` (configured in `tailwind.config.js`)
- * resolves to Manrope everywhere in the app.
- */
-const display = Manrope({
+/** Editorial serif headings balance the clean, highly legible body face. */
+const display = Newsreader({
   variable: "--font-display",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 
@@ -112,21 +107,21 @@ export default async function LocaleLayout({
   const tFooter = await getTranslations({ locale, namespace: "footer" });
 
   return (
-    <html lang={locale} className={`${inter.variable} ${display.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col font-sans">
+    <html lang={locale} className={`${sans.variable} ${display.variable} h-full antialiased`}>
+      <body className="flex min-h-full flex-col font-sans">
         <NextIntlClientProvider locale={locale} messages={messages as never}>
           <ScrollProgress />
-          <header className="sticky top-0 z-50 border-b border-zinc-200 bg-background dark:border-zinc-800">
-            <nav className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-4 text-sm sm:px-6">
-              <div className="flex min-w-0 items-center gap-3 sm:gap-4">
+          <header className="site-header sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur-xl">
+            <nav className="mx-auto flex min-h-[4.75rem] max-w-7xl items-center justify-between gap-4 px-5 text-sm sm:px-8">
+              <div className="flex min-w-0 items-center">
                 <a
                   href={`/${locale}`}
-                  className="truncate font-semibold tracking-tight text-zinc-900 dark:text-zinc-50"
+                  className="truncate font-sans text-sm font-semibold tracking-tight text-foreground transition-colors duration-200 hover:text-primary sm:text-base"
                 >
                   {tSite("name")}
                 </a>
               </div>
-              <div className="hidden lg:flex lg:flex-1 lg:items-center lg:justify-end lg:gap-6">
+              <div className="hidden lg:flex lg:flex-1 lg:items-center lg:justify-end lg:gap-8">
                 <MainNav
                   locale={locale}
                   labels={{
@@ -162,8 +157,8 @@ export default async function LocaleLayout({
           <main className="flex-1">
             <PageTransition>{children}</PageTransition>
           </main>
-          <footer className="border-t border-zinc-200 dark:border-zinc-800">
-            <div className="mx-auto flex max-w-5xl flex-col gap-4 px-4 pt-6 pb-24 text-xs text-zinc-500 dark:text-zinc-400 sm:flex-row sm:items-center sm:justify-between sm:px-6 md:pb-6">
+          <footer className="border-t border-border/80">
+            <div className="mx-auto flex max-w-7xl flex-col gap-5 px-5 pb-28 pt-8 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-8 md:pb-8">
               <span>
                 {tFooter("copyright", { year: new Date().getFullYear() })}
               </span>
@@ -200,10 +195,6 @@ export default async function LocaleLayout({
           <MobileBookingCta />
           <FloatingBookNow />
           <CookieBanner />
-          {/* Subtle, fixed film-grain overlay. Sits above page content
-           * but below fixed interactive surfaces (header, modals). The
-           * overlay is static, so no reduced-motion handling is needed. */}
-          <FilmGrain opacity={0.05} zIndex={1} />
         </NextIntlClientProvider>
       </body>
     </html>

@@ -14,18 +14,19 @@ const buttonVariants = cva(
   //     site (matches the nav underline and card hover).
   //   - `motion-safe:` prefix ensures users who request reduced motion
   //     get only colour/background transitions, no transform.
-  "inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-[color,background-color,border-color,box-shadow,transform] duration-200 ease-luxury motion-safe:hover:-translate-y-px motion-safe:active:translate-y-0 motion-safe:active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex min-h-11 cursor-pointer items-center justify-center whitespace-nowrap rounded-full text-sm font-medium ring-offset-background transition-[color,background-color,border-color,box-shadow,transform] duration-200 ease-luxury motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0 motion-safe:active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/90",
+        default:
+          "bg-primary text-primary-foreground shadow-[0_8px_24px_-14px_hsl(var(--primary)/0.75)] hover:bg-primary/90 hover:shadow-[0_12px_28px_-14px_hsl(var(--primary)/0.8)]",
         destructive:
           "bg-destructive text-destructive-foreground hover:bg-destructive/90",
         outline:
-          "border border-input bg-background hover:bg-accent hover:text-accent-foreground",
+          "border border-border bg-background/60 hover:border-primary/40 hover:bg-primary/5 hover:text-primary",
         secondary:
           "bg-secondary text-secondary-foreground hover:bg-secondary/80",
-        ghost: "hover:bg-accent hover:text-accent-foreground",
+        ghost: "hover:bg-primary/5 hover:text-primary",
         link: "text-primary underline-offset-4 hover:underline",
       },
       size: {
@@ -46,10 +47,8 @@ export interface ButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement>,
     VariantProps<typeof buttonVariants> {
   asChild?: boolean
-  /** Opt-in ambient shimmer overlay (a slow diagonal sheen sweep).
-   *  Used on primary CTAs such as the Cliniko "Book appointment"
-   *  button. The shimmer is fully suppressed by `prefers-reduced-motion:
-   *  reduce` via the `.cta-shimmer` CSS rule. */
+  /** Opt-in hover/focus sheen for primary CTAs. Fully suppressed when
+   *  the visitor prefers reduced motion. */
   shimmer?: boolean
 }
 

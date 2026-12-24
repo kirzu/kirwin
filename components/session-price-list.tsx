@@ -25,25 +25,25 @@ export function SessionPriceList({ href, testId }: SessionPriceListProps) {
     <ul
       aria-label={t("singleHeading")}
       data-testid={testId}
-      className="grid grid-cols-2 gap-3"
+      className="flex flex-col"
     >
       {SESSION_PRICES.map((item) => (
-        <li key={item.suffix}>
+        <li key={item.suffix} className="border-b border-border last:border-b-0">
           <a
             href={href}
             data-testid={`${testId}-${item.suffix}`}
-            className="group flex min-h-24 h-full flex-col justify-between gap-3 rounded-xl border border-border/80 bg-background/75 p-4 transition-[transform,border-color,box-shadow,background-color] duration-300 ease-luxury hover:border-primary/35 hover:bg-background hover:shadow-[0_14px_34px_-22px_rgba(0,72,173,0.55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 motion-safe:hover:-translate-y-1"
+            className="group flex min-h-20 items-center justify-between gap-4 py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4"
           >
-            <span className="text-sm font-medium leading-5 text-muted-foreground">
+            <span className="text-sm font-medium leading-5 text-muted-foreground transition-colors duration-200 group-hover:text-foreground">
               {t(item.labelKey)}
             </span>
-            <span className="flex items-end justify-between gap-2">
-              <span className="font-display text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
+            <span className="flex items-center gap-3 text-right">
+              <span className="whitespace-nowrap font-display text-2xl font-medium tracking-tight text-foreground">
                 {t(item.priceKey)}
               </span>
               <ArrowRight
                 aria-hidden
-                className="mb-1 h-4 w-4 shrink-0 text-primary transition-transform duration-200 ease-luxury motion-safe:group-hover:translate-x-1 motion-safe:group-focus-visible:translate-x-1"
+                className="h-4 w-4 shrink-0 text-primary transition-transform duration-200 ease-luxury motion-safe:group-hover:translate-x-1 motion-safe:group-focus-visible:translate-x-1"
               />
             </span>
           </a>

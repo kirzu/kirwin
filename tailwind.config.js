@@ -16,8 +16,20 @@ module.exports = {
     },
     extend: {
       fontFamily: {
-        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
-        display: ["var(--font-display)", "system-ui", "sans-serif"],
+        sans: [
+          "var(--font-sans)",
+          "PingFang TC",
+          "Microsoft JhengHei",
+          "system-ui",
+          "sans-serif",
+        ],
+        display: [
+          "var(--font-display)",
+          "Noto Serif TC",
+          "Songti TC",
+          "Georgia",
+          "serif",
+        ],
       },
       colors: {
         /* SKBT palette — recoloured to the brand logo:

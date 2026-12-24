@@ -18,18 +18,18 @@
      * retunes the whole site. */
     --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
 
-    --background: 220 14% 98%;
-    --foreground: 220 12% 16%;
-    --card: 0 0% 100%;
-    --card-foreground: 220 12% 16%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 220 12% 16%;
+    --background: 220 20% 99%;
+    --foreground: 222 24% 13%;
+    --card: 220 20% 99%;
+    --card-foreground: 222 24% 13%;
+    --popover: 220 20% 99%;
+    --popover-foreground: 222 24% 13%;
     --primary: 215 100% 34%;
     --primary-foreground: 0 0% 100%;
     --secondary: 0 0% 35%;
     --secondary-foreground: 0 0% 100%;
-    --muted: 220 14% 94%;
-    --muted-foreground: 220 9% 38%;
+    --muted: 220 16% 96%;
+    --muted-foreground: 220 10% 40%;
     --accent: 215 100% 34%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 84.2% 60.2%;
@@ -50,10 +50,10 @@
     /* Warm shadow tokens used by the luxury card / image treatments.
      * Defined as HSL strings so we can re-use them with opacity utilities
      * later if needed. */
-    --shadow-warm: 0 1px 2px hsl(220 20% 16% / 0.04),
-      0 8px 24px -8px hsl(220 20% 16% / 0.08);
-    --shadow-warm-lg: 0 1px 3px hsl(220 20% 16% / 0.05),
-      0 16px 40px -12px hsl(220 20% 16% / 0.12);
+    --shadow-warm: 0 1px 2px hsl(220 20% 16% / 0.025),
+      0 12px 36px -24px hsl(220 20% 16% / 0.16);
+    --shadow-warm-lg: 0 2px 4px hsl(220 20% 16% / 0.035),
+      0 22px 48px -24px hsl(220 20% 16% / 0.2);
   }
 
   .dark {
@@ -99,27 +99,14 @@
   body {
     @apply bg-background text-foreground;
   }
-  /* Lightweight grain layer. A simple CSS dot pattern is far cheaper
-   * than an SVG feTurbulence filter covering the viewport. Pointer
-   * events are disabled so the texture never steals interaction. */
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background-image: radial-gradient(circle, hsl(var(--foreground) / 0.035) 1px, transparent 1px);
-    background-size: 24px 24px;
-    opacity: 0.5;
+  ::selection {
+    background: hsl(var(--primary) / 0.16);
+    color: hsl(var(--foreground));
   }
   h1, h2, h3, h4 {
     @apply font-display tracking-tight;
-  }
-  /* Display headings should run tighter than the default body line
-   * height. Tailwind's `leading-tight` is ~1.25, which is the right
-   * shape for our display serif at the sizes we use. */
-  h1, h2, h3, h4 {
-    line-height: 1.15;
+    line-height: 1.12;
+    text-wrap: balance;
   }
   /* Typography rhythm: a slightly larger gap between the section
    * heading and the body copy. */
@@ -184,6 +171,26 @@
   }
 }
 
+@keyframes page-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes header-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 @keyframes blob-drift {
   0%, 100% {
     transform: translate3d(0, 0, 0) scale(1);
@@ -212,6 +219,13 @@
 }
 
 @layer components {
+  .page-transition {
+    animation: page-enter 320ms var(--ease-luxury) both;
+  }
+  .site-header {
+    animation: header-enter 480ms var(--ease-luxury) both;
+  }
+
   /* Animated nav underline. The parent link owns colour transitions;
    * this pseudo-element transitions `transform` only (GPU-friendly)
    * to slide the bar in/out on hover and when active.
@@ -229,7 +243,7 @@
       hsl(var(--primary))
     );
     box-shadow: 0 1px 8px hsl(var(--primary) / 0.4);
-    transition: transform 380ms var(--ease-luxury);
+    transition: transform 240ms var(--ease-luxury);
   }
   .group:hover .nav-underline:not(.nav-underline--active),
   .group:focus-visible .nav-underline:not(.nav-underline--active) {
@@ -242,7 +256,7 @@
    * transform: keeping every item on the same baseline stops the row
    * from twitching as the cursor crosses it. */
   .nav-label {
-    transition: color 320ms var(--ease-luxury);
+    transition: color 200ms var(--ease-luxury);
   }
   @media (prefers-reduced-motion: reduce) {
     .nav-underline,
@@ -367,20 +381,8 @@
     }
   }
 
-  /* Ambient shimmer for primary CTAs (e.g. the Cliniko "Book
-   * appointment" button). A diagonal gradient sweeps slowly across the
-   * button. Kept low-contrast and slow (~6s) so it feels like polished
-   * metal rather than a slot machine. Disabled entirely under
-   * `prefers-reduced-motion`. */
-  @keyframes cta-shimmer {
-    0% {
-      background-position: -150% 50%;
-    }
-    100% {
-      background-position: 250% 50%;
-    }
-  }
-
+  /* A single restrained sheen follows hover or keyboard focus on primary
+   * CTAs. It stays idle at rest and is disabled for reduced motion. */
   .cta-shimmer {
     position: relative;
     isolation: isolate;
@@ -389,22 +391,23 @@
   .cta-shimmer::after {
     content: "";
     position: absolute;
-    inset: 0;
+    inset: -20%;
     pointer-events: none;
     background-image: linear-gradient(
       115deg,
-      transparent 0%,
-      transparent 38%,
-      rgba(255, 255, 255, 0.16) 50%,
-      transparent 62%,
-      transparent 100%
+      transparent 35%,
+      rgba(255, 255, 255, 0.22) 50%,
+      transparent 65%
     );
-    background-size: 220% 220%;
-    background-repeat: no-repeat;
-    background-position: -150% 50%;
-    mix-blend-mode: overlay;
-    animation: cta-shimmer 6.5s var(--ease-luxury) infinite;
+    opacity: 0;
+    transform: translate3d(-70%, 0, 0);
+    transition: transform 650ms var(--ease-luxury), opacity 180ms ease-out;
     z-index: 1;
+  }
+  .cta-shimmer:hover::after,
+  .cta-shimmer:focus-visible::after {
+    opacity: 1;
+    transform: translate3d(70%, 0, 0);
   }
   /* Make sure the button content stays above the sheen overlay. */
   .cta-shimmer > * {
@@ -529,10 +532,18 @@
   .luxe-card--hover:hover,
   .luxe-card--hover:focus-within {
     box-shadow: var(--shadow-warm-lg);
+    transform: translate3d(0, -3px, 0);
   }
   @media (prefers-reduced-motion: reduce) {
+    .page-transition,
+    .site-header,
     .luxe-card--hover {
+      animation: none;
       transition: none;
+      transform: none;
+    }
+    .cta-shimmer::after {
+      transform: none;
     }
   }
 }
