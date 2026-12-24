@@ -658,6 +658,9 @@
     "priceEyebrow": "單節療程",
     "priceTitle": "清晰透明的收費",
     "priceHint": "選擇療程時長，即可查看可預約時間。",
+    "packageEyebrow": "療程組合",
+    "packageTitle": "十節療程組合收費",
+    "packageCta": "想了解療程組合？",
     "schedulerTitle": "選擇您的療程時間",
     "schedulerIntro": "先選擇療程，再挑選適合您的時間。"
   },
