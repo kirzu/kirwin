@@ -18,6 +18,10 @@ test.describe("Home page", () => {
       "href",
       "/en/bookings#booking-scheduler",
     );
+    await expect(page.getByTestId("home-package-cta")).toHaveAttribute(
+      "href",
+      "/en/bookings#package-prices",
+    );
     await expect(page.getByTestId("home-quick-prices")).toContainText(
       "HK$1,400",
     );
@@ -71,5 +75,18 @@ test.describe("Home page", () => {
       timeout: 10_000,
     });
     await expect(page.getByTestId("bookings-cliniko-iframe")).toBeVisible();
+  });
+
+  test("package action lands beside the booking price options", async ({
+    page,
+  }) => {
+    await page.goto("/en");
+
+    await page.getByTestId("home-package-cta").click();
+    await page.waitForURL(/\/en\/bookings#package-prices$/, {
+      timeout: 10_000,
+    });
+    await expect(page.getByTestId("bookings-quick-packages")).toBeVisible();
+    await expect(page.getByTestId("bookings-quick-prices")).toBeVisible();
   });
 });

@@ -180,6 +180,11 @@ describe("HomeView", () => {
       "/en/bookings#booking-scheduler",
     );
 
+    const packageCta = screen.getByTestId("home-package-cta");
+    expect(packageCta.getAttribute("href")).toBe(
+      "/en/bookings#package-prices",
+    );
+
     const prices = screen.getByTestId("home-quick-prices");
     expect(within(prices).getByText("priceSingle60")).toBeInTheDocument();
     expect(within(prices).getByText("priceSingle90")).toBeInTheDocument();

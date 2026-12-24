@@ -63,6 +63,7 @@ export function HomeView({
   const t = useTranslations("home");
   const tFunnel = useTranslations("bookingFunnel");
   const schedulerHref = `/${locale}/bookings#booking-scheduler`;
+  const packagesHref = `/${locale}/bookings#package-prices`;
 
   return (
     <div className="text-foreground">
@@ -138,6 +139,19 @@ export function HomeView({
                     </a>
                   </Button>
                 </MagneticButton>
+                <Button
+                  asChild
+                  variant="outline"
+                  className="group min-h-11 w-full rounded-full px-6 sm:w-auto"
+                >
+                  <a href={packagesHref} data-testid="home-package-cta">
+                    {tFunnel("packageCta")}
+                    <ArrowRight
+                      aria-hidden
+                      className="ml-2 h-4 w-4 transition-transform duration-200 ease-luxury motion-safe:group-hover:translate-x-1 motion-safe:group-focus-visible:translate-x-1"
+                    />
+                  </a>
+                </Button>
                 <p className="text-xs leading-5 text-muted-foreground sm:text-sm">
                   {tFunnel("ctaHint")}
                 </p>

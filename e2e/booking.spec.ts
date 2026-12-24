@@ -40,6 +40,12 @@ test.describe("Booking flow", () => {
       "href",
       "#booking-scheduler",
     );
+    await expect(page.getByTestId("bookings-quick-packages-60")).toContainText(
+      "HK$1,200 per session",
+    );
+    await expect(page.getByTestId("bookings-quick-packages-90")).toContainText(
+      "HK$1,490 per session",
+    );
 
     // The page is session-focused in the en catalogue.
     await expect(page.locator("body")).toContainText("Book a session");
@@ -53,6 +59,7 @@ test.describe("Booking flow", () => {
     await page.getByTestId("bookings-hero-cta").click();
     await expect(page).toHaveURL(/\/en\/bookings#booking-scheduler$/);
     await expect(page.locator("#booking-scheduler")).toBeVisible();
+    await expect(page.locator("#package-prices")).toBeVisible();
 
     for (const duration of ["60", "90"]) {
       await expect(

@@ -27,6 +27,7 @@ export interface BookingsViewProps {
 export function BookingsView({ locale }: BookingsViewProps) {
   const t = useTranslations("bookings");
   const tFunnel = useTranslations("bookingFunnel");
+  const tPricing = useTranslations("pricing");
 
   return (
     <div className="flex flex-col text-foreground">
@@ -35,7 +36,7 @@ export function BookingsView({ locale }: BookingsViewProps) {
         aria-labelledby="bookings-hero-title"
         className="border-b border-border"
       >
-        <div className="mx-auto grid max-w-5xl items-center gap-8 px-6 py-10 sm:py-14 md:grid-cols-[minmax(0,1fr)_minmax(19rem,0.9fr)] md:gap-12">
+        <div className="mx-auto grid max-w-6xl items-center gap-8 px-6 py-10 sm:py-14 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-10">
           <div className="flex flex-col items-start gap-5">
             <FadeIn direction="up" delay={0.05}>
               <span className="inline-flex items-center gap-2 rounded-full border border-border bg-muted px-3 py-1 text-xs font-medium uppercase tracking-widest text-muted-foreground">
@@ -77,21 +78,63 @@ export function BookingsView({ locale }: BookingsViewProps) {
           </div>
 
           <FadeIn direction="left" delay={0.1}>
-            <article className="luxe-card rounded-2xl border border-border/80 bg-background p-5 sm:p-6">
-              <SectionEyebrow className="mb-3">
-                {tFunnel("priceEyebrow")}
-              </SectionEyebrow>
-              <h2 className="mb-5 font-display text-xl font-medium leading-tight sm:text-2xl">
-                {tFunnel("priceTitle")}
-              </h2>
-              <SessionPriceList
-                href="#booking-scheduler"
-                testId="bookings-quick-prices"
-              />
-              <p className="mt-4 text-xs leading-5 text-muted-foreground sm:text-sm">
-                {tFunnel("priceHint")}
-              </p>
-            </article>
+            <div className="grid gap-4 xl:grid-cols-2">
+              <article className="luxe-card h-full rounded-2xl border border-border/80 bg-background p-5 sm:p-6">
+                <SectionEyebrow className="mb-3">
+                  {tFunnel("priceEyebrow")}
+                </SectionEyebrow>
+                <h2 className="mb-5 font-display text-xl font-medium leading-tight sm:text-2xl">
+                  {tFunnel("priceTitle")}
+                </h2>
+                <SessionPriceList
+                  href="#booking-scheduler"
+                  testId="bookings-quick-prices"
+                />
+                <p className="mt-4 text-xs leading-5 text-muted-foreground sm:text-sm">
+                  {tFunnel("priceHint")}
+                </p>
+              </article>
+
+              <article
+                id="package-prices"
+                data-testid="bookings-quick-packages"
+                className="luxe-card h-full scroll-mt-24 rounded-2xl border border-border/80 bg-background p-5 sm:p-6"
+              >
+                <SectionEyebrow className="mb-3">
+                  {tFunnel("packageEyebrow")}
+                </SectionEyebrow>
+                <h2 className="mb-5 font-display text-xl font-medium leading-tight sm:text-2xl">
+                  {tFunnel("packageTitle")}
+                </h2>
+                <dl className="flex flex-col">
+                  <div
+                    data-testid="bookings-quick-packages-60"
+                    className="border-b border-border py-4 first:pt-0"
+                  >
+                    <dt className="text-sm font-medium leading-5 text-muted-foreground">
+                      {tPricing("package60")}
+                    </dt>
+                    <dd className="mt-2 font-display text-xl font-semibold tracking-tight text-foreground">
+                      {tPricing("pricePackage60")}
+                    </dd>
+                  </div>
+                  <div
+                    data-testid="bookings-quick-packages-90"
+                    className="pt-4"
+                  >
+                    <dt className="text-sm font-medium leading-5 text-muted-foreground">
+                      {tPricing("package90")}
+                    </dt>
+                    <dd className="mt-2 font-display text-xl font-semibold tracking-tight text-foreground">
+                      {tPricing("pricePackage90")}
+                    </dd>
+                  </div>
+                </dl>
+                <p className="mt-4 text-xs leading-5 text-muted-foreground sm:text-sm">
+                  {tPricing("footnote")}
+                </p>
+              </article>
+            </div>
           </FadeIn>
         </div>
       </section>
