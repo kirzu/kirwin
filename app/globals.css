@@ -220,6 +220,9 @@
 
 @layer components {
   .page-transition {
+    /* Off-screen entrance transforms must never create a horizontal
+     * scrollbar on narrow devices. Clip without creating a scroll container. */
+    overflow-x: clip;
     animation: page-enter 320ms var(--ease-luxury) both;
   }
   .site-header {
