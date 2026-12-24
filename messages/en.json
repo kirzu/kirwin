@@ -658,6 +658,9 @@
     "priceEyebrow": "Single sessions",
     "priceTitle": "Simple, transparent pricing",
     "priceHint": "Select a session length to see available times.",
+    "packageEyebrow": "Packages",
+    "packageTitle": "Ten-session package pricing",
+    "packageCta": "Interested in packages?",
     "schedulerTitle": "Choose your appointment",
     "schedulerIntro": "Select your treatment, then pick a time that works for you."
   },
