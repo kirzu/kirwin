@@ -155,6 +155,9 @@ describe("HomeView", () => {
     );
 
     // First training item should be present.
+    expect(screen.getByText("Assessment & palpation")).toBeInTheDocument();
+
+    // All four training items should render.
     for (const item of trainingItems) {
       expect(screen.getByText(item.title)).toBeInTheDocument();
       expect(screen.getByText(item.body)).toBeInTheDocument();
