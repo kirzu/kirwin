@@ -17,7 +17,7 @@ import type { Locale } from "@/i18n.config";
 /**
  * Mobile navigation menu.
  *
- * Shown only on screens below the `md` breakpoint (768px). Above `md`
+ * Shown only on screens below the `lg` breakpoint (1024px). Above `lg`
  * the desktop `MainNav` and inline `LanguageSwitcher` in the header
  * remain visible. Tapping the hamburger opens a right-side `Sheet`
  * (full-height drawer) containing:
@@ -68,7 +68,7 @@ export function MobileMenu({
         aria-expanded={open}
         aria-controls="mobile-menu-drawer"
         onClick={() => setOpen((value) => !value)}
-        className="md:hidden min-h-11 min-w-11"
+        className="lg:hidden min-h-11 min-w-11"
         data-testid="mobile-menu-toggle"
       >
         {open ? (

@@ -19,12 +19,12 @@ test.describe("Mobile layout", () => {
     await page.goto("/en");
 
     // The hamburger toggle is the only way to access navigation on
-    // mobile; the desktop nav should be hidden via the `md:` breakpoint.
+    // mobile; the desktop nav should be hidden via the `lg:` breakpoint.
     const toggle = page.getByTestId("mobile-menu-toggle");
     await expect(toggle).toBeVisible();
 
     // The desktop MainNav renders a `<ul>` with links to /en/courses;
-    // on a mobile viewport it is wrapped in `hidden md:flex` and should
+    // on a mobile viewport it is wrapped in `hidden lg:flex` and should
     // not be visible.
     const desktopCourses = page.locator(
       'header nav div.hidden a[href="/en/courses"]',

@@ -118,7 +118,7 @@ export default async function LocaleLayout({
           <ScrollProgress />
           <header className="sticky top-0 z-50 border-b border-zinc-200 bg-background dark:border-zinc-800">
             <nav className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-4 text-sm sm:px-6">
-              <div className="flex items-center gap-3 sm:gap-4">
+              <div className="flex min-w-0 items-center gap-3 sm:gap-4">
                 <a
                   href={`/${locale}`}
                   className="truncate font-semibold tracking-tight text-zinc-900 dark:text-zinc-50"
@@ -126,7 +126,7 @@ export default async function LocaleLayout({
                   {tSite("name")}
                 </a>
               </div>
-              <div className="hidden md:flex md:flex-1 md:items-center md:justify-end md:gap-6">
+              <div className="hidden lg:flex lg:flex-1 lg:items-center lg:justify-end lg:gap-6">
                 <MainNav
                   locale={locale}
                   labels={{
