@@ -128,7 +128,7 @@ export function CourseDetailView({
               <Button
                 asChild
                 size="lg"
-                className="rounded-sm"
+                className="rounded-full"
               >
                 <a
                   href={CLINIKO_BOOKING_URL}
@@ -172,7 +172,7 @@ export function CourseDetailView({
               <Button
                 asChild
                 size="lg"
-                className="min-h-11 rounded-sm sm:min-w-[14rem]"
+                className="min-h-11 rounded-full sm:min-w-[14rem]"
               >
                 <a
                   href={CLINIKO_BOOKING_URL}
@@ -275,7 +275,7 @@ export function CourseDetailView({
             className="lg:sticky lg:top-8 lg:self-start"
           >
             <FadeIn direction="left">
-              <div className="overflow-hidden rounded-sm border border-border">
+              <div className="overflow-hidden rounded-2xl border border-border">
                 <div className="relative aspect-[16/9] w-full overflow-hidden">
                   <Image
                     src={heroImage}
@@ -298,7 +298,7 @@ export function CourseDetailView({
                   <Button
                     asChild
                     size="default"
-                    className="mt-1 min-h-11 w-full rounded-sm"
+                    className="mt-1 min-h-11 w-full rounded-full"
                   >
                     <a
                       href={CLINIKO_BOOKING_URL}
@@ -350,7 +350,7 @@ export function CourseDetailView({
                 <div className="flex h-full items-start gap-4 border-t border-border pt-5">
                   <span
                     aria-hidden
-                    className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-sm border border-border text-primary"
+                    className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border text-primary"
                   >
                     <CheckCircle2 className="h-4 w-4" />
                   </span>
@@ -383,7 +383,7 @@ export function CourseDetailView({
               {t("cta.body")}
             </p>
             <div className="flex flex-wrap justify-center gap-3 pt-2">
-              <Button asChild size="lg" className="rounded-sm">
+              <Button asChild size="lg" className="rounded-full">
                 <a href={`/${locale}/contact`}>
                   {t("cta.primaryCta")}
                   <ArrowRight aria-hidden className="ml-2 h-4 w-4" />
@@ -401,7 +401,7 @@ export function CourseDetailView({
       >
         <div className="mx-auto grid max-w-5xl gap-12 px-6 py-14 sm:py-20 md:grid-cols-5 md:items-center">
           <FadeIn direction="left" className="md:col-span-2">
-            <figure className="overflow-hidden rounded-sm border border-border">
+            <figure className="overflow-hidden rounded-2xl border border-border">
               <div className="relative aspect-[4/5] w-full">
                 <Image
                   src={INSTRUCTOR_PORTRAIT}
@@ -457,7 +457,7 @@ export function CourseDetailView({
               </ul>
 
               <div className="pt-2">
-                <Button asChild size="lg" className="rounded-sm">
+                <Button asChild size="lg" className="rounded-full">
                   <a href={`/${locale}/about`}>
                     {t("instructorCta")}
                     <ArrowRight aria-hidden className="ml-2 h-4 w-4" />

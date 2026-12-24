@@ -142,7 +142,7 @@ export function CoursesView({ locale, courses, hasCourses }: CoursesViewProps) {
 
           <FadeIn direction="up" delay={0.35} duration={0.8}>
             <div className="flex flex-wrap gap-3 pt-2">
-              <Button asChild size="lg" className="rounded-sm">
+              <Button asChild size="lg" className="rounded-full">
                 <a href={`/${locale}/contact`}>
                   {t("heroSecondaryCta")}
                   <ArrowRight aria-hidden className="ml-2 h-4 w-4" />
@@ -220,14 +220,14 @@ export function CoursesView({ locale, courses, hasCourses }: CoursesViewProps) {
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
                   placeholder={t("searchPlaceholder")}
-                  className="h-12 rounded-sm border-border bg-background pl-11 pr-11 text-base focus-visible:ring-primary"
+                  className="h-12 rounded-full border-border bg-background pl-11 pr-11 text-base focus-visible:ring-primary"
                 />
                 {query.length > 0 ? (
                   <button
                     type="button"
                     onClick={() => setQuery("")}
                     aria-label={t("clearFilters")}
-                    className="absolute right-2 top-1/2 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-sm bg-muted text-muted-foreground transition-colors hover:bg-muted/70"
+                    className="absolute right-0.5 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     <X aria-hidden className="h-4 w-4" />
                   </button>
@@ -248,7 +248,7 @@ export function CoursesView({ locale, courses, hasCourses }: CoursesViewProps) {
                       role="tab"
                       aria-selected={isActive}
                       onClick={() => setFilter(value)}
-                      className={`min-h-11 rounded-sm border px-4 py-3 text-xs font-medium uppercase tracking-widest transition-colors sm:text-sm ${
+                      className={`min-h-11 rounded-full border px-4 py-3 text-xs font-medium uppercase tracking-widest transition-colors sm:text-sm ${
                         isActive
                           ? "border-primary bg-primary text-primary-foreground"
                           : "border-border bg-background text-muted-foreground hover:border-foreground/30 hover:text-foreground"
@@ -292,7 +292,7 @@ export function CoursesView({ locale, courses, hasCourses }: CoursesViewProps) {
                   <Button
                     type="button"
                     variant="outline"
-                    className="rounded-sm"
+                    className="rounded-full"
                     onClick={() => {
                       setQuery("");
                       setFilter("all");
@@ -354,7 +354,7 @@ export function CoursesView({ locale, courses, hasCourses }: CoursesViewProps) {
             </p>
             <div className="flex flex-wrap justify-center gap-3 pt-2">
               <MagneticButton>
-                <Button asChild size="lg" shimmer className="rounded-sm">
+                <Button asChild size="lg" shimmer className="rounded-full">
                   <a href={`/${locale}/contact`}>
                     {t("ctaPrimary")}
                     <ArrowRight aria-hidden className="ml-2 h-4 w-4" />
@@ -448,7 +448,7 @@ function CourseCardItem({
             </div>
           </dl>
           <div className="flex flex-wrap gap-2">
-            <Button asChild size="default" className="min-h-11 rounded-sm">
+            <Button asChild size="default" className="min-h-11 rounded-full">
               <a href={`/${locale}/courses/${course.slug}`}>
                 {titleSlot}
                 <ArrowRight aria-hidden className="ml-2 h-3.5 w-3.5" />
@@ -458,7 +458,7 @@ function CourseCardItem({
               asChild
               size="default"
               variant="outline"
-              className="min-h-11 rounded-sm"
+              className="min-h-11 rounded-full"
             >
               <a
                 href={CLINIKO_BOOKING_URL}

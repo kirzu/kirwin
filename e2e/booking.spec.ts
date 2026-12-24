@@ -46,6 +46,7 @@ test.describe("Booking flow", () => {
     await expect(page.getByTestId("bookings-quick-packages-90")).toContainText(
       "HK$1,490 per session",
     );
+    await expect(page.getByTestId("bookings-pricing")).toHaveCount(0);
 
     // The page is session-focused in the en catalogue.
     await expect(page.locator("body")).toContainText("Book a session");

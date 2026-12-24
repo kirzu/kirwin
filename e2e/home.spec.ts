@@ -28,6 +28,7 @@ test.describe("Home page", () => {
     await expect(page.getByTestId("home-quick-prices")).toContainText(
       "HK$1,690",
     );
+    await expect(page.getByTestId("home-pricing")).toHaveCount(0);
     // Courses stay reachable via the nav and the quiet course-interest note.
     await expect(page.locator('a[href="/en/courses"]').first()).toBeVisible();
     await expect(

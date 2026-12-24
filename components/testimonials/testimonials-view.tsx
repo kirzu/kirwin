@@ -84,7 +84,7 @@ export function TestimonialsView({
           </FadeIn>
           <FadeIn direction="up" delay={0.3} duration={0.8}>
             <div className="flex flex-wrap justify-center gap-3 pt-2">
-              <Button asChild size="lg" className="rounded-sm">
+              <Button asChild size="lg" className="rounded-full">
                 <a href={`/${locale}/courses`}>
                   {t("heroCta")}
                   <ArrowRight aria-hidden className="ml-2 h-4 w-4" />
@@ -158,7 +158,7 @@ export function TestimonialsView({
             </p>
             <div className="flex flex-wrap justify-center gap-3 pt-2">
               <MagneticButton>
-                <Button asChild size="lg" shimmer className="rounded-sm">
+                <Button asChild size="lg" shimmer className="rounded-full">
                   <a href={`/${locale}/courses`}>
                     {t("cta.primaryCta")}
                     <ArrowRight aria-hidden className="ml-2 h-4 w-4" />
@@ -286,7 +286,7 @@ function TestimonialsGrid({
             onPointerLeave={handlePointerCancel}
           >
             <div
-              className="flex transition-transform duration-500 ease-out motion-reduce:transition-none"
+              className="flex transition-transform duration-300 ease-luxury motion-reduce:transition-none"
               style={{
                 transform: `translateX(-${activeIndex * 100}%)`,
                 willChange: "transform",
@@ -318,7 +318,7 @@ function TestimonialsGrid({
               onClick={() => goTo(activeIndex - 1)}
               aria-label={t("previous")}
               disabled={testimonials.length < 2}
-              className="min-h-11 min-w-11 rounded-sm"
+              className="min-h-11 min-w-11 rounded-full"
             >
               <ChevronLeft aria-hidden className="h-5 w-5" />
             </Button>
@@ -330,7 +330,7 @@ function TestimonialsGrid({
                   onClick={() => goTo(idx)}
                   aria-label={`${idx + 1} / ${testimonials.length}`}
                   aria-current={idx === activeIndex ? "true" : undefined}
-                  className="group flex h-11 w-8 items-center justify-center rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                  className="group flex h-11 w-11 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                 >
                   <span
                     aria-hidden
@@ -350,7 +350,7 @@ function TestimonialsGrid({
               onClick={() => goTo(activeIndex + 1)}
               aria-label={t("next")}
               disabled={testimonials.length < 2}
-              className="min-h-11 min-w-11 rounded-sm"
+              className="min-h-11 min-w-11 rounded-full"
             >
               <ChevronRight aria-hidden className="h-5 w-5" />
             </Button>
@@ -393,7 +393,7 @@ function TestimonialCard({ testimonial, onPlay }: TestimonialCardProps) {
         <button
           type="button"
           onClick={onPlay}
-          className="group relative aspect-video w-full overflow-hidden rounded-sm border border-border bg-muted focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
+          className="group relative aspect-video w-full overflow-hidden rounded-2xl border border-border bg-muted focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
           aria-label={t("playVideo", { name: testimonial.title })}
         >
           {testimonial.imageUrl ? (

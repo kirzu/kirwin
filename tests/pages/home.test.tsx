@@ -207,6 +207,7 @@ describe("HomeView", () => {
 
     expect(screen.queryByTestId("home-choice-massage")).not.toBeInTheDocument();
     expect(screen.queryByTestId("home-courses-card")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("home-pricing")).not.toBeInTheDocument();
   });
 
   it("renders the course-interest small print with a contact link", () => {

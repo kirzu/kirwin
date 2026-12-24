@@ -107,7 +107,7 @@ export function AboutView({
           <FadeIn direction="up" delay={0.35} duration={0.8}>
             <div className="flex flex-wrap gap-3 pt-2">
               <MagneticButton>
-                <Button asChild size="lg" shimmer className="rounded-sm">
+                <Button asChild size="lg" shimmer className="rounded-full">
                   <a href={`/${locale}/courses`}>
                     {t("ctaPrimary")}
                     <ArrowRight aria-hidden className="ml-2 h-4 w-4" />
@@ -119,7 +119,7 @@ export function AboutView({
                   asChild
                   size="lg"
                   variant="outline"
-                  className="rounded-sm border-foreground/40 bg-transparent text-foreground hover:bg-foreground/10"
+                  className="rounded-full border-foreground/40 bg-transparent text-foreground hover:bg-foreground/10"
                 >
                   <a href={`/${locale}/contact`}>{t("heroContactCta")}</a>
                 </Button>
@@ -139,7 +139,7 @@ export function AboutView({
             <ImageReveal
               direction="right"
               duration={900}
-              className="overflow-hidden rounded-tl-3xl rounded-br-3xl rounded-tr-lg rounded-bl-lg border border-border"
+              className="overflow-hidden rounded-3xl border border-border"
             >
               <figure>
                 <div className="relative aspect-[4/5] w-full">
@@ -380,7 +380,7 @@ export function AboutView({
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
               <MagneticButton>
-                <Button asChild size="lg" shimmer className="rounded-sm">
+                <Button asChild size="lg" shimmer className="rounded-full">
                   <a href={`/${locale}/courses`}>
                     {t("ctaPrimary")}
                     <ArrowRight aria-hidden className="ml-2 h-4 w-4" />
@@ -388,7 +388,7 @@ export function AboutView({
                 </Button>
               </MagneticButton>
               <MagneticButton>
-                <Button asChild size="lg" variant="outline" className="rounded-sm">
+                <Button asChild size="lg" variant="outline" className="rounded-full">
                   <a href={`/${locale}/contact`}>{t("heroContactCta")}</a>
                 </Button>
               </MagneticButton>
@@ -418,7 +418,7 @@ function FaqItem({
   onToggle,
 }: FaqItemProps) {
   return (
-    <div className="overflow-hidden rounded-sm border border-border">
+    <div className="overflow-hidden border-b border-border">
       <button
         type="button"
         onClick={onToggle}

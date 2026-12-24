@@ -117,13 +117,13 @@ export function ContactView({ locale, phoneHref, emailHref, mapHref }: ContactVi
 
           <FadeIn direction="up" delay={0.3} duration={0.8}>
             <div className="flex flex-wrap gap-3 pt-2">
-              <Button asChild size="lg" className="rounded-sm">
+              <Button asChild size="lg" className="rounded-full">
                 <a href={`/${locale}/courses`}>
                   {t("heroCta")}
                   <ArrowRight aria-hidden className="ml-2 h-4 w-4" />
                 </a>
               </Button>
-              <Button asChild size="lg" variant="outline" className="rounded-sm">
+              <Button asChild size="lg" variant="outline" className="rounded-full">
                 <a
                   href={WHATSAPP_HREF}
                   target="_blank"
@@ -208,7 +208,7 @@ export function ContactView({ locale, phoneHref, emailHref, mapHref }: ContactVi
                 {t("hours")}
               </p>
             </div>
-            <Button asChild variant="outline" size="lg" className="rounded-sm self-start sm:self-auto">
+            <Button asChild variant="outline" size="lg" className="self-start rounded-full sm:self-auto">
               <a
                 href={mapHref}
                 target="_blank"
@@ -262,7 +262,7 @@ export function ContactView({ locale, phoneHref, emailHref, mapHref }: ContactVi
             </p>
             <div className="flex flex-wrap justify-center gap-3 pt-2">
               <MagneticButton>
-                <Button asChild size="lg" className="rounded-sm">
+                <Button asChild size="lg" className="rounded-full">
                   <a
                     href={CLINIKO_BOOKING_URL}
                     target="_blank"
