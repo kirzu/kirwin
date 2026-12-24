@@ -138,7 +138,7 @@
     "title": "Twenty-nine years of practice, condensed into every seminar.",
     "intro": "Stephen Kirwin is a neuromuscular therapist and bodywork educator with 29 years of clinical practice and a roster of elite athletes, performers, and wellness destinations behind him. Meet the practitioner behind the seminars.",
     "bio": [
-      "Stephen Kirwin is a neuromuscular therapist and bodywork educator with more than twenty-nine years of clinical practice. He studied at the University of Colorado, Boulder and the Boulder College of Massage Therapy, then went on to refine his hands-on approach in the treatment room for decades.",
+      "Stephen Kirwin is a neuromuscular therapist and bodywork educator with more than twenty-nine years of clinical experience. He studied at the University of Colorado, Boulder and the Boulder College of Massage Therapy, then went on to refine his hands-on approach in the treatment room for decades.",
       "From 1995 to 1998 he worked at the CU Physical Therapy Center in Boulder, followed by seven years running his own private practice in Boulder from 1998 to 2005. Those years built the assessment-driven, results-focused method that still anchors every seminar he teaches today.",
       "Stephen has worked with twelve-time Ironman competitors and elite athletes including Scott Tinley and Dave Scott, and was selected to work with Lance Armstrong's Tour de France team. His client list has also included actors Kevin Spacey and Oliver Stone, reflecting the precision and discretion his work demands.",
       "Today he lives and teaches from Hong Kong, training practitioners across Asia in a calm, methodical approach that prioritizes results in the treatment room and sustainability for the practitioner delivering the work."
@@ -185,7 +185,7 @@
       {
         "year": "Foundations",
         "title": "Studied at CU Boulder & Boulder College",
-        "body": "Trained at the University of Colorado, Boulder and the Boulder College of Massage Therapy, building the clinical foundation for a precise, evidence-informed approach."
+        "body": "Stephen studied at the University of Colorado, Boulder and the Boulder College of Massage Therapy, building the clinical foundation for a precise, evidence-informed approach."
       },
       {
         "year": "1995–1998",
@@ -212,7 +212,7 @@
       },
       {
         "question": "Who is Stephen Kirwin?",
-        "answer": "Stephen is a neuromuscular therapist and bodywork educator with more than twenty-nine years of clinical practice. He studied at the University of Colorado, Boulder and the Boulder College of Massage Therapy, and has worked with elite athletes, performers, and leading wellness destinations."
+        "answer": "Stephen Kirwin is a neuromuscular therapist and bodywork educator with more than twenty-nine years of clinical practice. He studied at the University of Colorado, Boulder and the Boulder College of Massage Therapy, and has worked with elite athletes, performers, and leading wellness destinations."
       },
       {
         "question": "Where is the school located?",
@@ -326,7 +326,7 @@
     "ctaBody": "Each cohort is intentionally small. Book early to lock in your place before it fills.",
     "ctaFineprint": "Secure your seat in under two minutes — a deposit at checkout holds your place.",
     "bookCta": "Book now",
-    "noUpcomingSessions": "No upcoming sessions are currently scheduled for this seminar. Please check back soon.",
+    "noUpcomingSessions": "No upcoming sessions are currently scheduled for this seminar.",
     "syllabusTitle": "What you will cover",
     "syllabusIntro": "A practical, layered curriculum that builds session by session so you graduate with a clear, repeatable method.",
     "syllabusDefault": [
@@ -408,7 +408,7 @@
   "blog": {
     "title": "Blog",
     "description": "Notes from the treatment room and the classroom — practical insights from Stephen Kirwin on neuromuscular therapy, deep tissue bodywork, and running a sustainable practice.",
-    "subtitle": "Practical insights from Stephen Kirwin on neuromuscular therapy, deep tissue bodywork, and running a sustainable, client-focused practice.",
+    "subtitle": "Practical insights from Stephen Kirwin on running a sustainable, client-focused practice.",
     "heroEyebrow": "From the treatment room",
     "featuredImageAlt": "Quiet therapy room where Stephen sees clients and writes from the field.",
     "empty": "No posts have been published yet.",
@@ -429,7 +429,7 @@
       "29 years of clinical practice"
     ],
     "instructorCta": "Meet Stephen",
-    "instructorImageAlt": "Portrait of Stephen Kirwin, neuromuscular therapist and bodywork seminar instructor.",
+    "instructorImageAlt": "Portrait of Stephen Kirwin, bodywork therapist and bodywork seminar instructor.",
     "newsletterEyebrow": "Stay close",
     "newsletterTitle": "New notes from the seminar.",
     "newsletterBody": "Reach out to be notified when Stephen publishes new articles on technique, assessment, and running a sustainable, client-focused practice.",
@@ -586,7 +586,7 @@
         "referenceDescription": "Your seat is still held for you.",
         "reference": "Booking reference",
         "sessionId": "Stripe session",
-        "viewBooking": "Return to booking",
+        "viewBooking": "View booking details",
         "tryAgain": "Try payment again",
         "footer": "If you ran into trouble, reply to your confirmation email and we will help you out.",
         "backToCourses": "Back to seminars"
@@ -598,7 +598,7 @@
     "subtitle": "Reserve a therapeutic bodywork session with Stephen at the Wan Chai studio.",
     "intro": "Choose a time that works for you and Stephen will see you at the studio.",
     "iframeTitle": "Cliniko online booking scheduler",
-    "fallbackTitle": "Can\u2019t see the scheduler?",
+    "fallbackTitle": "Can’t see the scheduler?",
     "fallbackBody": "Open the Cliniko booking page in a new tab to reserve your session.",
     "fallbackCta": "Open Cliniko scheduler",
     "afterTitle": "After you book",
@@ -649,6 +649,18 @@
     "footnote": "Package rates apply when ten sessions are reserved as a block.",
     "cta": "Enquire about packages"
   },
+  "bookingFunnel": {
+    "eyebrow": "Wan Chai studio",
+    "onlineScheduler": "Online booking",
+    "cta": "Book a session",
+    "chooseTime": "Choose a time",
+    "ctaHint": "Choose your treatment and preferred time in the next step.",
+    "priceEyebrow": "Single sessions",
+    "priceTitle": "Simple, transparent pricing",
+    "priceHint": "Select a session length to see available times.",
+    "schedulerTitle": "Choose your appointment",
+    "schedulerIntro": "Select your treatment, then pick a time that works for you."
+  },
   "common": {
     "loading": "Loading…",
     "comingSoon": "Coming soon",
@@ -668,6 +680,6 @@
     "accept": "Accept"
   },
   "mobileBookingCta": {
-    "label": "Book now"
+    "label": "Book a session"
   }
 }
