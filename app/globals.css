@@ -291,6 +291,18 @@
     background-size: 60% 60%, 60% 60%, 60% 60%;
     background-repeat: no-repeat;
   }
+  .hero-pointer-light {
+    position: absolute;
+    inset: -15%;
+    pointer-events: none;
+    background: radial-gradient(
+      34rem circle at 68% 32%,
+      hsl(var(--primary) / 0.2),
+      transparent 68%
+    );
+    opacity: 0.7;
+    will-change: transform;
+  }
   .hero-blob {
     position: absolute;
     border-radius: 9999px;
@@ -316,7 +328,16 @@
       hsl(var(--background))
     );
   }
+  @media (pointer: coarse) {
+    .hero-pointer-light {
+      will-change: auto;
+    }
+  }
   @media (prefers-reduced-motion: reduce) {
+    .hero-pointer-light {
+      transform: none !important;
+      will-change: auto;
+    }
     .hero-gradient__mesh,
     .hero-blob {
       animation: none;
