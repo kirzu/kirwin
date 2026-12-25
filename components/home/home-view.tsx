@@ -22,10 +22,12 @@ import {
 import { SplitText } from "@/components/animations/split-text";
 import { MagneticButton } from "@/components/animations/magnetic-button";
 import { ImageReveal } from "@/components/animations/image-reveal";
+import { ParallaxImage } from "@/components/animations/parallax-image";
 import { SessionPriceList } from "@/components/session-price-list";
 import { LineReveal, SectionEyebrow } from "@/components/animations";
 import { MassageOptionsSection } from "@/components/massage-options-section";
 import { AnimatedHeroBackground } from "./animated-hero-background";
+import { ImmersiveStudioScene } from "./immersive-studio-scene";
 
 const trainingIcons = [Compass, Hand, Target, ClipboardCheck] as const;
 
@@ -190,6 +192,8 @@ export function HomeView({
         showCta={false}
       />
 
+      <ImmersiveStudioScene bookingHref={schedulerHref} />
+
       {/* What we offer — short training summary */}
       <section aria-labelledby="home-offerings-title">
         <div className="mx-auto flex max-w-5xl flex-col gap-10 px-6 py-20 sm:py-28 lg:py-32">
@@ -249,13 +253,11 @@ export function HomeView({
             >
               <figure>
                 <div className="relative aspect-[4/5] w-full">
-                  <Image
+                  <ParallaxImage
                     src="/assets/about-therapy.jpg"
                     alt={t("experience.imageAlt")}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 40vw"
+                    speed={0.08}
                     priority={false}
-                    className="object-cover"
                   />
                 </div>
               </figure>
